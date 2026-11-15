@@ -8,12 +8,26 @@ This checkout targets the ordinary **Next.js preset**, without Container runtime
 - Root directory: this repository root.
 - Node.js: **24.x**, also pinned in `package.json`.
 - Install: the standard `npm ci` / lockfile installation.
-- Build: **`npm run build`**, which runs `next build --webpack` and the deployment artifact checks.
+- Build: **`npm run build`**, which uses `scripts/build.mjs` to run `next build --webpack` and the deployment artifact checks.
 - Output directory: leave the Next.js default.
 - API runtime: Node.js; conversion route has `maxDuration = 60` seconds.
 - No additional environment variables are needed for the retained conversion tools.
 
 If the dashboard contains old custom Install/Build/Output settings, align them with these settings. This revision does not use a Dockerfile or Python requirements. No deployment or Vercel account setting was changed by the local implementation.
+
+## Production build memory (November 2026)
+
+The build runner caps Node old-space heap at **3072 MiB per process**, inherited by Next build workers. This is a heap limit, not a limit on total container RAM. It leaves space for native buffers, other processes, and filesystem caches within the 8 GB build machine. Runtime conversion functions do not inherit this build-only environment change.
+
+Production Webpack compilation disables its cache and uses **module parallelism 4**. Restored Webpack caches are therefore ignored. Development caching remains enabled. Next's build worker is explicitly enabled because a custom Webpack callback otherwise opts out of it; server compilation/tracing stays sequential and static generation uses two workers. Builds may take longer in exchange for lower memory pressure.
+
+The deployment log must include `Production build: 3072 MiB Node heap per process; Webpack cache disabled; module parallelism 4.` If it still shows `next build --webpack && node scripts/check-vercel.mjs` as the npm script, Vercel is building the old revision.
+
+Local constrained verification: Node **24.22.2**, two CPU cores, swap disabled. The updated build completed with both **8 GiB** and **4 GiB** Docker memory limits, while retaining an existing `.next` cache on disk. The 4 GiB run peaked at **3,973,828,608 bytes (3.70 GiB)** in `memory.peak`, with `oom=0` and `oom_kill=0`. TypeScript, all 1,057 prerendered pages and the artifact checks (134 server tools, 143.56 MiB traced dependencies) passed. All 40 added tool pages retain their prerender entries, canonical URLs and sitemap entries. Cgroup peaks include filesystem cache as well as process memory.
+
+The previous revision also passed a clean-cache local 8 GiB run; the exact hosted OOM was not reproduced. These checks demonstrate bounded local builds, not a successful Vercel deployment. Confirm the next hosted build after pushing this revision.
+
+Reference: [Next.js build memory guidance](https://nextjs.org/docs/app/guides/memory-usage). The older tool counts and verification reports below describe earlier revisions.
 
 ## What remains
 

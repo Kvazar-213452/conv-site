@@ -2,9 +2,21 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   experimental: {
-    // Keep production webpack's peak heap within Vercel's 8 GB build limit.
+    // These help reduce memory; the build runner also bounds the Node heap.
     webpackMemoryOptimizations: true,
+    webpackBuildWorker: true,
+    parallelServerCompiles: false,
+    parallelServerBuildTraces: false,
     cpus: 2,
+  },
+  webpack(config, { dev }) {
+    if (!dev) {
+      // Avoid restoring/retaining the large filesystem cache on Vercel.
+      // cpus controls Next workers, not Webpack's module parallelism.
+      config.cache = false;
+      config.parallelism = 4;
+    }
+    return config;
   },
   // One canonical URL per page: no trailing slash, no www.
   // Keeps every link in sitemap.xml identical to what Google crawls,
