@@ -1,6 +1,7 @@
 import { POPULAR_SLUGS, convertPopular, examplePopular } from './popular-conversions.mjs';
 import { FILE_CONVERSION_SLUGS, FILE_TEXT_SLUGS, convertFile, exampleFile } from './file-conversions.mjs';
-import { MORE_FILE_SLUGS, MORE_FILE_TEXT_SLUGS, convertMore, exampleMore } from './file-conversions-more.mjs';
+import { MORE_FILE_TEXT_SLUGS, convertMore, exampleMore } from './file-conversions-more.mjs';
+import { MORE_FILE_SLUGS } from '../lib/file-conversion-slugs.mjs';
 import { PROTOCOL_SLUGS, PROTOCOL_TEXT_SLUGS, convertProtocol, exampleProtocol } from './protocol-conversions.mjs';
 import { EXTENDED_SLUGS, EXTENDED_TEXT_SLUGS, EXTENDED_MULTI_SLUGS, convertExtended, exampleExtended, openRenderedPdf } from './extended-conversions.mjs';
 import ExcelJS from 'exceljs';

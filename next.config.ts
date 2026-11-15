@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Keep production webpack's peak heap within Vercel's 8 GB build limit.
+    webpackMemoryOptimizations: true,
+    cpus: 2,
+  },
   // One canonical URL per page: no trailing slash, no www.
   // Keeps every link in sitemap.xml identical to what Google crawls,
   // which avoids "Page with redirect" and "Duplicate without canonical"

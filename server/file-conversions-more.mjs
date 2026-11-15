@@ -12,8 +12,8 @@ import { parse as parseCsv } from 'csv-parse/sync';
 import mammoth from 'mammoth';
 import path from 'node:path';
 import { openRenderedPdf } from './extended-conversions.mjs';
+import { MORE_FILE_SLUGS } from '../lib/file-conversion-slugs.mjs';
 
-export const MORE_FILE_SLUGS = ['epub-to-text','epub-to-markdown','epub-to-docx','epub-to-pdf','epub-to-html','docx-to-text','docx-to-html','docx-to-epub','rtf-to-text','rtf-to-docx','text-to-rtf','html-to-rtf','markdown-to-rtf','rtf-to-pdf','pdf-to-rtf','eml-to-text','eml-to-html','eml-to-pdf','ics-to-pdf','vcard-to-pdf','pdf-to-csv','pdf-to-html','csv-to-png','json-to-png','text-to-png','image-to-tiff','batch-image-converter','batch-image-resizer','batch-image-compressor','tar-creator','tar-extractor','tar-gz-compressor','tar-gz-extractor','brotli-file-compressor','deflate-file-compressor','csv-to-ods','ods-to-csv','pptx-to-text','svg-to-pdf','text-to-epub'];
 export const MORE_FILE_TEXT_SLUGS = ['text-to-rtf','html-to-rtf','markdown-to-rtf','csv-to-png','json-to-png','text-to-png','csv-to-ods','text-to-epub'];
 const brotliC=promisify(brotliCompress),brotliD=promisify(brotliDecompress),deflateC=promisify(deflate),inflateD=promisify(inflate),gzipC=promisify(gzip),gunzipD=promisify(gunzip);
 const cleanName=s=>path.basename(String(s||'file.bin')).replace(/[\u0000-\u001f\u007f]/g,'_').slice(0,100)||'file.bin';
