@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { MAIN_DOMEN, NAME_MAKE } from "@/lib/config";
 import Header from "@/component/Header";
+import HeaderSearch from "@/component/HeaderSearch";
 import Footer from "@/component/Footer";
-import { toolCatalog } from "@/lib/tool-catalog";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
@@ -82,7 +82,7 @@ export default function RootLayout({
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292843538766538"
           crossOrigin="anonymous"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -92,7 +92,7 @@ export default function RootLayout({
             { "@type": "WebSite", "@id": MAIN_DOMEN + "#website", name: NAME_MAKE, url: MAIN_DOMEN, inLanguage: "en", publisher: { "@id": MAIN_DOMEN + "#organization" } }
           ]
         }).replace(/</g, "\\u003c") }} />
-        <Header tools={toolCatalog.map(t => ({ slug: t.slug, title: t.title, description: t.description, href: t.href }))} />
+        <Header search={<HeaderSearch />} />
         <div className="page-wrapper">
           <main>{children}</main>
         </div>

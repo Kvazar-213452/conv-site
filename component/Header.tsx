@@ -6,13 +6,10 @@ import { THEMES } from "@/lib/const";
 import type { ThemeKey } from "@/lib/type";
 import { Sun, Moon, Snowflake, Flower, Command } from "lucide-react";
 import Link from "next/link";
-import HeaderSearch from "./HeaderSearch";
 
 import "@/style/header.css";
 
-type Tool = { slug: string; title: string; description: string; href: string };
-
-export default function Header({ tools = [] }: { tools?: Tool[] }) {
+export default function Header({ search }: { search: ReactNode }) {
   const [theme, setTheme] = useState<ThemeKey>("dark");
   const [themeReady, setThemeReady] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -92,7 +89,7 @@ export default function Header({ tools = [] }: { tools?: Tool[] }) {
             <Link href="/blog">Guides</Link>
             <Link href="/contacts">Contacts</Link>
 
-            <HeaderSearch tools={tools} />
+            {search}
 
             {/* Theme switcher */}
             <div className="theme-switcher" ref={dropdownRef}>
