@@ -1,4 +1,3 @@
-'use client';
 import { growthTools } from '@/lib/growth-tools';
 import ServerWorkbenchClient from './ServerWorkbenchClient';
 

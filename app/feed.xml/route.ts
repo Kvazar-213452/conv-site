@@ -1,6 +1,7 @@
+import { MAIN_DOMEN_NO as SITE } from '@/lib/config';
 import { expansionArticles } from '@/lib/expansion-articles';
 
-const SITE = 'https://utilixio.com';
+export const dynamic = 'force-static';
 
 export function GET() {
   const items = [...expansionArticles]

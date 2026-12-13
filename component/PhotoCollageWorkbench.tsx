@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { growthTools } from '@/lib/growth-tools';
+import type { GrowthTool } from '@/lib/growth-tools';
 import { downloadBlob, MAX_BINARY_BYTES, MAX_IMAGE_PIXELS } from '@/lib/growth-files';
 import FileInput from './FileInput';
 import GrowthControls, { defaultValues } from './GrowthControls';
@@ -8,8 +8,8 @@ import ToolStepHeading from './ToolStepHeading';
 import '@/style/main.css';
 import '@/style/growth.css';
 
-export default function PhotoCollageWorkbench() {
-  const tool=growthTools.find(item=>item.slug==='photo-collage-maker')!;
+export default function PhotoCollageWorkbench({ tool }: { tool: GrowthTool }) {
+
   const [files,setFiles]=useState<File[]>([]),[values,setValues]=useState(()=>defaultValues(tool.fields)),[result,setResult]=useState<{url:string;blob:Blob;width:number;height:number}|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
   const canvas=useRef<HTMLCanvasElement>(null),picker=useRef<HTMLInputElement>(null);
   useEffect(()=>()=>{if(result)URL.revokeObjectURL(result.url)},[result]);

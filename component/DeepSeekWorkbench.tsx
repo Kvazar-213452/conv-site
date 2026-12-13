@@ -1,11 +1,10 @@
 'use client';
 import { useState } from 'react';
-import { growthTools } from '@/lib/growth-tools';
+import type { GrowthTool } from '@/lib/growth-tools';
 import '@/style/deepseek-tools.css';
 
-export default function DeepSeekWorkbench({slug}:{slug:string}){
- const tool=growthTools.find(item=>item.slug===slug&&item.ai);
- if(!tool)throw new Error(`Unknown AI tool: ${slug}`);
+export default function DeepSeekWorkbench({ tool }: { tool: GrowthTool }) {
+ const { slug } = tool;
  const field=tool.fields[0];
  const [input,setInput]=useState(tool.example),[result,setResult]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[copied,setCopied]=useState(false);
  async function submit(event:React.FormEvent<HTMLFormElement>){event.preventDefault();setBusy(true);setError('');setResult('');setCopied(false);try{const response=await fetch(`/api/ai/${encodeURIComponent(slug)}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({content:input})});const body=await response.json();if(!response.ok)throw new Error(typeof body?.error==='string'?body.error:'Could not generate a response.');setResult(body.text)}catch(reason){setError(reason instanceof Error?reason.message:'Could not reach the AI service. Please try again.')}finally{setBusy(false)}}

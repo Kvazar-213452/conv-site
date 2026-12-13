@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     url: `${MAIN_DOMEN}blog/md5-vs-sha256`,
     type: "article",
     modifiedTime: "2026-11-06T00:00:00Z",
-    images: [{ url: blogVisual("md5-vs-sha256").image, width: 1440, height: 900, alt: blogVisual("md5-vs-sha256").alt }],
+    images: [{ url: blogVisual("md5-vs-sha256").image, width: 1200, height: 750, alt: blogVisual("md5-vs-sha256").alt }],
   },
   twitter: {
     card: "summary_large_image",

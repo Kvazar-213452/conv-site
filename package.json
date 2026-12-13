@@ -9,6 +9,7 @@
     "lint": "eslint",
     "check:expansion": "node scripts/check-expansion.mjs && node scripts/check-content-seo.mjs",
     "check:rendered-seo": "node scripts/check-rendered-seo.mjs",
+    "check:migration": "node scripts/check-domain-migration.mjs",
     "check:growth": "node scripts/check-growth.mjs",
     "check:growth-browser": "node scripts/check-growth-browser.mjs",
     "check:utilities": "node scripts/check-utility-tools.mjs",

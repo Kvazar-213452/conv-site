@@ -32,7 +32,7 @@ export default async function ComparisonPage({ params }: Props) {
   const detailB = growthTools.find(tool => tool.slug === comparison.toolB)?.description ?? comparison.whenB;
   return <>
     <PageSchema title={`${titleA} vs ${titleB}`} description={comparison.summary} path={`/compare/${slug}`} kind="webpage" />
-    <main className="comparison-page">
+    <div className="comparison-page">
       <nav className="comparison-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Comparisons</span></nav>
       <header><p className="comparison-eyebrow">TOOL COMPARISON</p><h1>{titleA} vs {titleB}</h1><p className="comparison-lead">{comparison.summary}</p></header>
       <div className="comparison-grid">
@@ -41,7 +41,7 @@ export default async function ComparisonPage({ params }: Props) {
       </div>
       <section className="comparison-detail"><h2>What each option does</h2><div className="comparison-detail-grid"><div><h3>{titleA}</h3><p>{detailA}</p></div><div><h3>{titleB}</h3><p>{detailB}</p></div></div></section>
       <section className="comparison-detail"><h2>How to choose</h2><p>{comparison.whenA} {comparison.whenB}</p><p>Before relying on a result, check the output with a small sample and confirm that the format or assumptions match your destination. Keep an original copy when converting files or changing data.</p></section>
-      <p className="comparison-back"><Link href="/">Browse all {growthTools.length} tools</Link><span> · </span><Link href="/blog">Read practical guides</Link></p>
-    </main>
+      <p className="comparison-back"><Link href="/tools">Browse all {toolCatalog.length} tools</Link><span> · </span><Link href="/blog">Read practical guides</Link></p>
+    </div>
   </>;
 }

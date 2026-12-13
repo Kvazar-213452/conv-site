@@ -21,8 +21,8 @@ function getTool(slug:string) {
 
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata> {
   const {slug}=await params,tool=getTool(slug);
-  const title=`Free ${tool.title} Online — No Sign-Up`;
-  const description=`Use ${tool.title} for free online. ${tool.description} No download or registration required.`.slice(0,160);
+  const title=tool.title;
+  const description=tool.description;
   const path=`/tools/${slug}`,url=MAIN_DOMEN_NO+path,image=url+'/opengraph-image';
   return {title,description,alternates:{canonical:url,types:{'application/rss+xml':MAIN_DOMEN_NO+'/feed.xml'}},robots:{index:true,follow:true},openGraph:{title,description,url,type:'website',images:[{url:image,width:1200,height:630,alt:title}]},twitter:{card:'summary_large_image',title,description,images:[image]}};
 }
@@ -30,7 +30,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 export default async function Page({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params,tool=getTool(slug),url=MAIN_DOMEN_NO+'/tools/'+slug;
   const graph={'@context':'https://schema.org','@graph':[
-    {'@type':'WebApplication','@id':url+'#app',name:tool.title,description:tool.description,url,applicationCategory:'UtilitiesApplication',operatingSystem:'Any',browserRequirements:'Requires JavaScript and a modern browser',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}},
+    {'@type':'WebApplication','@id':url+'#app',name:tool.title,description:tool.description,dateModified:tool.modified,url,applicationCategory:'UtilitiesApplication',operatingSystem:'Any',browserRequirements:'Requires JavaScript and a modern browser',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}},
     {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'PDF, photos & media',item:MAIN_DOMEN_NO+'/tools/category/files'},{'@type':'ListItem',position:2,name:tool.title,item:url}]},
     {'@type':'FAQPage',mainEntity:[{'@type':'Question',name:tool.faq.question,acceptedAnswer:{'@type':'Answer',text:tool.faq.answer}}]},
   ]};

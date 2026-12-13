@@ -12,19 +12,19 @@ export default function Footer() {
         </span>
 
         <nav className="footer-links" aria-label="Footer navigation">
-          <Link href="/privacy-policy">
+          <Link prefetch={false} href="/privacy-policy">
             Privacy
           </Link>
 
-          <Link href={GITHUB}>
+          <Link prefetch={false} href={GITHUB}>
             Github
           </Link>
 
-          <Link href="/terms-of-service">
+          <Link prefetch={false} href="/terms-of-service">
             Terms of service
           </Link>
 
-          <Link href="/contacts">
+          <Link prefetch={false} href="/contacts">
             Contacts
           </Link>
         </nav>

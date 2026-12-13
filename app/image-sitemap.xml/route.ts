@@ -1,24 +1,15 @@
-import { toolCatalog } from '@/lib/tool-catalog';
+import { MAIN_DOMEN_NO as SITE } from '@/lib/config';
 import { blogPosts, blogVisual } from '@/lib/blog-catalog';
 
-const SITE = 'https://utilixio.com';
+export const dynamic = 'force-static';
 
 export function GET() {
-  const tools = toolCatalog.map(tool => `  <url>
-    <loc>${SITE}${esc(tool.href)}</loc>
-    <image:image>
-      <image:loc>${SITE}${esc(tool.href)}/opengraph-image</image:loc>
-      <image:title>${esc(tool.title)} — Free Online Tool</image:title>
-    </image:image>
-  </url>`);
-
   const articles = blogPosts.map(article => {
     const visual = blogVisual(article.slug);
     return `  <url>
     <loc>${SITE}/blog/${esc(article.slug)}</loc>
     <image:image>
       <image:loc>${SITE}${esc(visual.image)}</image:loc>
-      <image:title>${esc(article.title)}</image:title>
     </image:image>
   </url>`;
   });
@@ -26,7 +17,6 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${tools.join('\n')}
 ${articles.join('\n')}
 </urlset>`;
 

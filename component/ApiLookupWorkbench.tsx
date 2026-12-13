@@ -1,13 +1,12 @@
 'use client';
 import { useState } from 'react';
-import { growthTools } from '@/lib/growth-tools';
+import type { GrowthTool } from '@/lib/growth-tools';
 import '@/style/api-lookups.css';
 
 function inputType(key:string):string{return ['year','latitude','longitude'].includes(key)?'number':'text';}
 
-export default function ApiLookupWorkbench({slug}:{slug:string}){
- const tool=growthTools.find(item=>item.slug===slug&&item.api);
- if(!tool)throw new Error(`Unknown API lookup tool: ${slug}`);
+export default function ApiLookupWorkbench({ tool }: { tool: GrowthTool }) {
+ const { slug } = tool;
  const fields=tool.apiFields??[];
  const initial=()=>Object.fromEntries(fields.map(field=>[field.key,field.example]));
  const [values,setValues]=useState<Record<string,string>>(initial);

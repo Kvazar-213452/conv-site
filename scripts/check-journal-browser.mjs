@@ -5,6 +5,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 const executable = process.env.CHROME_BIN || '/home/sonar/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome';
 const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:3100';
+const articleCount = fs.readdirSync('app/blog').filter(name => fs.existsSync('app/blog/'+name+'/page.tsx')).length;
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'utilixio-browser-'));
 const browser = spawn(executable, ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--remote-debugging-pipe',`--user-data-dir=${profile}`], { stdio:['ignore','ignore','pipe','pipe','pipe'] });
 let nextId = 0, buffer = '', stderr = '';
@@ -71,22 +72,22 @@ try {
   await call('Page.navigate',{url:origin+'/blog'});
   await waitFor(`document.querySelector('#blog-search') && Object.keys(document.querySelector('#blog-search')).some(k=>k.startsWith('__reactProps'))`);
   await waitFor(`document.querySelector('.journal-feature-image img')?.naturalWidth>0`);
-  assert.equal(await evaluate(`document.querySelectorAll('.journal-grid>.journal-card').length`),52);checks++;
+  assert.equal(await evaluate(`document.querySelectorAll('.journal-grid>.journal-card').length`),articleCount);checks++;
   assert.equal(await evaluate(`document.querySelectorAll('h1').length`),1);checks++;
   assert.ok(await evaluate(`Array.from(document.querySelectorAll('.journal-grid a')).some(a=>a.href.endsWith('/blog/json-vs-yaml'))`));checks++;
   const setSearch=async value=>{await evaluate(`(()=>{const input=document.querySelector('#blog-search');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,${JSON.stringify(value)});input.dispatchEvent(new Event('input',{bubbles:true}));})()`);};
   await setSearch('Cache-Control');await waitFor(`document.querySelectorAll('.journal-grid>.journal-card').length===1`);assert.ok((await evaluate(`document.querySelector('.journal-grid h3').textContent`)).includes('Cache-Control'));checks++;
-  await setSearch('');await waitFor(`document.querySelectorAll('.journal-grid>.journal-card').length===52`);
+  await setSearch('');await waitFor(`document.querySelectorAll('.journal-grid>.journal-card').length===${articleCount}`);
   await evaluate(`Array.from(document.querySelectorAll('.journal-topics button')).find(b=>b.textContent==='Math & time').click()`);
   await waitFor(`document.querySelectorAll('.journal-grid>.journal-card').length===3`);checks++;
   await setSearch('zzzz-not-a-guide');await waitFor(`!!document.querySelector('.journal-empty button')`);checks++;
-  await evaluate(`document.querySelector('.journal-empty button').click()`);await waitFor(`document.querySelectorAll('.journal-grid>.journal-card').length===52`);checks++;
+  await evaluate(`document.querySelector('.journal-empty button').click()`);await waitFor(`document.querySelectorAll('.journal-grid>.journal-card').length===${articleCount}`);checks++;
   await evaluate(`document.querySelector('#blog-search').focus()`);assert.equal(await evaluate(`document.activeElement.id`),'blog-search');checks++;
   await call('Page.captureScreenshot',{format:'png'}).then(r=>fs.writeFileSync('/tmp/utilixio-blog-desktop.png',Buffer.from(r.data,'base64')));
   for(const slug of ['read-har-network-requests','json-pointer-explained','json-vs-yaml']){
     await call('Page.navigate',{url:origin+'/blog/'+slug});await waitFor(`document.querySelector('.journal-cover img')?.naturalWidth>0`);
     assert.equal(await evaluate(`document.querySelectorAll('h1').length`),1);checks++;
-    assert.ok(await evaluate(`document.querySelector('.journal-cover img').currentSrc.includes('/_next/image')`));checks++;
+    assert.ok(await evaluate(`document.querySelector('.journal-cover img').currentSrc.includes('/images/blog/')`));checks++;
     if(slug==='read-har-network-requests'){
       assert.equal(await evaluate(`document.querySelector('.journal-byline time').textContent`),'November 6, 2026');checks++;
       assert.ok(await evaluate(`document.querySelector('.journal-toc a').href.endsWith('#section-0')`));checks++;

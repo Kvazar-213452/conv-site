@@ -33,8 +33,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: blogVisual("json-vs-xml").image,
-        width: 1440,
-        height: 900,
+        width: 1200,
+        height: 750,
         alt: blogVisual("json-vs-xml").alt
       }
     ],

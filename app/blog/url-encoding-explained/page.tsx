@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     url: `${MAIN_DOMEN}blog/url-encoding-explained`,
     type: "article",
     modifiedTime: "2026-11-06T00:00:00Z",
-    images: [{ url: blogVisual("url-encoding-explained").image, width: 1440, height: 900, alt: blogVisual("url-encoding-explained").alt }],
+    images: [{ url: blogVisual("url-encoding-explained").image, width: 1200, height: 750, alt: blogVisual("url-encoding-explained").alt }],
   },
   twitter: {
     card: "summary_large_image",

@@ -481,7 +481,7 @@ export default function ContactPage() {
           Don't wait for support—start using our free converters now. 
           If you need help later, we're just an email away.
         </p>
-        <Link href="/json-to-yaml" className="btn-convert home-cta">
+        <Link href="/tools/json-to-yaml" className="btn-convert home-cta">
           Start Converting Now
           <ArrowRight size={18} aria-hidden="true" style={{ marginLeft: '8px' }} />
         </Link>

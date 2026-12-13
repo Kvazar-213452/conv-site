@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     url: `${MAIN_DOMEN}blog/understanding-jwt`,
     type: "article",
     modifiedTime: "2026-11-06T00:00:00Z",
-    images: [{ url: blogVisual("understanding-jwt").image, width: 1440, height: 900, alt: blogVisual("understanding-jwt").alt }],
+    images: [{ url: blogVisual("understanding-jwt").image, width: 1200, height: 750, alt: blogVisual("understanding-jwt").alt }],
   },
   twitter: {
     card: "summary_large_image",

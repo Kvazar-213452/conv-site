@@ -38,7 +38,7 @@ The sitemap includes every real tool/article route and uses explicit modificatio
 - Targeted ESLint passes for the new shared modules. Repository-wide lint has pre-existing failures in older files; do not suppress these globally.
 - HTML extraction requires a browser DOM; the Node transformation checks explicitly exclude that one transform.
 
-After deployment, submit `https://utilixio.com/sitemap.xml` to the site's Search Console property, inspect representative new URLs, and monitor actual impressions and query coverage. Sitemap submission is an account action and has not been performed by this code change. These pages are prepared for indexing locally; publication and indexing are separate steps.
+After deployment, submit `https://converterdevtools.com/sitemap.xml` to the site's Search Console property, inspect representative new URLs, and monitor actual impressions and query coverage. Sitemap submission is an account action and has not been performed by this code change. These pages are prepared for indexing locally; publication and indexing are separate steps.
 
 ## References
 

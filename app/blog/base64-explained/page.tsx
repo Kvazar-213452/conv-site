@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     url: `${MAIN_DOMEN}blog/base64-explained`,
     type: "article",
     modifiedTime: "2026-11-06T00:00:00Z",
-    images: [{ url: blogVisual("base64-explained").image, width: 1440, height: 900, alt: blogVisual("base64-explained").alt }],
+    images: [{ url: blogVisual("base64-explained").image, width: 1200, height: 750, alt: blogVisual("base64-explained").alt }],
   },
   twitter: {
     card: "summary_large_image",

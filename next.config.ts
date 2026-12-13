@@ -26,35 +26,22 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['exceljs','pdf-lib','@pdf-lib/fontkit','mammoth','sanitize-html','html-to-text','sharp','json5','smol-toml','iconv-lite','docx','yauzl','pdfjs-dist','@napi-rs/canvas','markdown-it','htmlparser2','csv-parse','jszip','ajv','ajv-formats','@msgpack/msgpack','@xmldom/xmldom','xpath','jmespath','jsonc-parser','specificity','css-tree','turndown','turndown-plugin-gfm','heic-decode','libheif-js','tesseract.js','tesseract.js-core','@tesseract.js-data/eng','pptxgenjs'],
   outputFileTracingIncludes: { '/api/convert/*': ['./server/conversion-worker.mjs', './server/conversions.mjs', './server/extended-conversions.mjs', './server/protocol-conversions.mjs', './server/popular-conversions.mjs', './server/assets/example.heic', './node_modules/tesseract.js/src/**/*', './node_modules/tesseract.js-core/*.js', './node_modules/tesseract.js-core/*.wasm', './node_modules/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz', './node_modules/libheif-js/**/*', './public/fonts/NotoSans-Regular.ttf', './node_modules/pdfjs-dist/legacy/build/*.mjs', './node_modules/pdfjs-dist/standard_fonts/**/*', './node_modules/pdfjs-dist/cmaps/**/*', './node_modules/pdfjs-dist/wasm/**/*'] },
 
+  async headers() {
+    return ['/images/blog/:file*', '/fonts/:file*'].map(source => ({
+      source,
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+    }));
+  },
+
   async redirects() {
     return [
-      // ── Domain migration: old → new ──────────────────────────────
-      // Permanent 301 from the previous domain so Google transfers the
-      // existing ranking signals to utilixio.com. Both www. and apex
-      // forms of the old domain map to the new apex. Keep these rules
-      // in place for at least 6–12 months after the migration.
-      {
+      // Preserve the path and query when either alias reaches this project.
+      ...["utilixio.com", "www.utilixio.com", "www.converterdevtools.com"].map(host => ({
         source: "/:path*",
-        has: [{ type: "host", value: "www.converterdevtools.com" }],
-        destination: "https://utilixio.com/:path*",
+        has: [{ type: "host" as const, value: host.replaceAll(".", "\\.") }],
+        destination: "https://converterdevtools.com/:path*",
         permanent: true,
-      },
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "converterdevtools.com" }],
-        destination: "https://utilixio.com/:path*",
-        permanent: true,
-      },
-
-      // ── Host normalization on the new domain ─────────────────────
-      // Force non-www on utilixio.com to match the canonical in
-      // MAIN_DOMEN and avoid duplicate-canonical warnings in GSC.
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.utilixio.com" }],
-        destination: "https://utilixio.com/:path*",
-        permanent: true,
-      },
+      })),
 
       // ── Legacy URLs that still carry inbound links ───────────────
       // Redirect to the real pages so they stop returning 404 in GSC.

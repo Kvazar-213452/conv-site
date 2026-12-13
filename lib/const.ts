@@ -165,7 +165,7 @@ FEATURE_BETA=false`;
 //                another
 // ===============     ===============
 
-export const EXAMPLE_MD = `# Hello, Markdown!
+export const EXAMPLE_MD = `## Hello, Markdown!
 
 This is a **Markdown → HTML** converter with *live preview* and syntax highlighting.
 

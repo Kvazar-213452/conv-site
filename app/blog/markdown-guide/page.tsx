@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     url: `${MAIN_DOMEN}blog/markdown-guide`,
     type: "article",
     modifiedTime: "2026-11-06T00:00:00Z",
-    images: [{ url: blogVisual("markdown-guide").image, width: 1440, height: 900, alt: blogVisual("markdown-guide").alt }],
+    images: [{ url: blogVisual("markdown-guide").image, width: 1200, height: 750, alt: blogVisual("markdown-guide").alt }],
   },
   twitter: {
     card: "summary_large_image",

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+
 import { notFound } from 'next/navigation';
 import { toolCategories } from '@/lib/tool-categories';
+import { comparisons } from '@/lib/comparisons';
 import { toolCatalog } from '@/lib/tool-catalog';
 import { pageMetadata } from '@/component/ContentSeo';
 import { MAIN_DOMEN_NO, NAME_MAKE } from '@/lib/config';
@@ -58,6 +59,9 @@ export default async function CategoryPage({ params }: Props) {
   if (!cat) notFound();
 
   const tools = toolCatalog.filter(t => t.category === slug).sort((a, b) => a.title.localeCompare(b.title, 'en'));
+  const relatedComparisons = comparisons.filter(item =>
+    tools.some(tool => tool.slug === item.toolA || tool.slug === item.toolB)
+  );
   const otherCategories = toolCategories.filter(c => c.id !== slug);
 
   const schema = {
@@ -92,9 +96,9 @@ export default async function CategoryPage({ params }: Props) {
 
       <section className="category-hero">
         <nav className="category-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
+          <Link prefetch={false} href="/">Home</Link>
           <span>/</span>
-          <Link href="/#tools">Tools</Link>
+          <Link prefetch={false} href="/tools">Tools</Link>
           <span>/</span>
           <span>{cat.name}</span>
         </nav>
@@ -116,17 +120,28 @@ export default async function CategoryPage({ params }: Props) {
                 {tool.recent && <span className="directory-new">NEW</span>}
               </div>
               <p>{tool.description}</p>
-              <span className="directory-open">Open tool <ArrowRight size={14} aria-hidden="true" /></span>
+              <span className="directory-open">Open tool <span aria-hidden="true">→</span></span>
             </Link>
           ))}
         </div>
       </section>
 
+      {relatedComparisons.length > 0 && (
+        <section className="category-about">
+          <h2>Compare tools and formats</h2>
+          <ul>{relatedComparisons.map(item => (
+            <li key={item.slug}>
+              <Link prefetch={false} href={'/compare/' + item.slug}>{item.keyword}</Link>
+            </li>
+          ))}</ul>
+        </section>
+      )}
+
       <section className="category-related" aria-labelledby="related-categories">
         <h2 id="related-categories">Browse other categories</h2>
         <div className="category-related-grid">
           {otherCategories.map(c => (
-            <Link key={c.id} href={`/tools/category/${c.id}`} className="category-related-card">
+            <Link prefetch={false} key={c.id} href={`/tools/category/${c.id}`} className="category-related-card">
               <span className="category-related-symbol" aria-hidden="true">{c.symbol}</span>
               <div>
                 <h3>{c.name}</h3>
@@ -140,7 +155,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <section className="category-about">
         <h2>About {cat.name.toLowerCase()} tools</h2>
-        <p>{seoDescriptions[slug] ?? cat.description} Browse all {tools.length} tools above or use the <Link href="/#tools">main tool directory</Link> to search across every category. Each tool works in your browser and is free to use without creating an account.</p>
+        <p>{seoDescriptions[slug] ?? cat.description} Browse all {tools.length} tools above or use the <Link prefetch={false} href="/tools">main tool directory</Link> to search across every category. Each tool works in your browser and is free to use without creating an account.</p>
       </section>
     </div>
   );

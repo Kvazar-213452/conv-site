@@ -1,6 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
-import { growthTools } from '@/lib/growth-tools';
+import type { GrowthTool } from '@/lib/growth-tools';
 import { downloadBlob } from '@/lib/growth-files';
 import FileInput from './FileInput';
 import '@/style/main.css';
@@ -21,8 +21,9 @@ function safePrintMarkup(source: string) {
   const holder=document.createElement('div');holder.append(fragment);return holder.innerHTML;
 }
 
-export default function RequestedInteractiveWorkbench({ slug }: { slug: string }) {
-  const tool = growthTools.find(item => item.slug === slug)!;
+export default function RequestedInteractiveWorkbench({ tool }: { tool: GrowthTool }) {
+  const { slug } = tool;
+
   const [text,setText]=useState(tool.example),[top,setTop]=useState(''),[bottom,setBottom]=useState(''),[file,setFile]=useState<File|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[done,setDone]=useState(false),[business,setBusiness]=useState('Your business'),[customer,setCustomer]=useState('Customer'),[items,setItems]=useState('Service,1,100.00'),[tax,setTax]=useState('0');
   const canvas=useRef<HTMLCanvasElement>(null);
   const isSpeech=slug==='text-to-speech', isHtml=slug==='html-to-pdf', isGif=slug==='gif-to-mp4', isInvoice=['invoice-template','receipt-maker'].includes(slug), isGraphic=['meme-generator','youtube-thumbnail-maker','signature-generator'].includes(slug);
