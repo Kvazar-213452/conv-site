@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import CategoryIcon from '@/component/CategoryIcon';
 
 import { notFound } from 'next/navigation';
 import { toolCategories } from '@/lib/tool-categories';
@@ -104,7 +105,7 @@ export default async function CategoryPage({ params }: Props) {
         </nav>
 
         <div className="category-heading">
-          <span className="directory-kicker" aria-hidden="true">{cat.symbol} {cat.name.toUpperCase()}</span>
+          <span className="directory-kicker" aria-hidden="true"><CategoryIcon id={cat.id}/>{cat.name}</span>
           <h1>{seoTitles[slug] ?? `Free ${cat.name} Tools`}</h1>
           <p>{seoDescriptions[slug] ?? cat.description}</p>
           <p className="category-count">{tools.length} free tools in this category. No sign-up required.</p>
@@ -142,7 +143,7 @@ export default async function CategoryPage({ params }: Props) {
         <div className="category-related-grid">
           {otherCategories.map(c => (
             <Link prefetch={false} key={c.id} href={`/tools/category/${c.id}`} className="category-related-card">
-              <span className="category-related-symbol" aria-hidden="true">{c.symbol}</span>
+              <span className="category-related-symbol" aria-hidden="true"><CategoryIcon id={c.id}/></span>
               <div>
                 <h3>{c.name}</h3>
                 <p>{c.description}</p>
@@ -155,7 +156,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <section className="category-about">
         <h2>About {cat.name.toLowerCase()} tools</h2>
-        <p>{seoDescriptions[slug] ?? cat.description} Browse all {tools.length} tools above or use the <Link prefetch={false} href="/tools">main tool directory</Link> to search across every category. Each tool works in your browser and is free to use without creating an account.</p>
+        <p>{seoDescriptions[slug] ?? cat.description} Browse all {tools.length} tools above or use the <Link prefetch={false} href="/tools">main tool directory</Link> to search across every category. No account is required. Check the processing notice before uploading files.</p>
       </section>
     </div>
   );

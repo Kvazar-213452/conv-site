@@ -1,20 +1,7 @@
-/* Tool pages follow the site's flat, monochrome surface and border system. */
+/* Tool workbenches */
 main:has(> .hero) {
-  --tool-action: #83d9c1;
-  --tool-action-hover: #a0e8d5;
-  --tool-action-text: #09231d;
-  --tool-action-soft: rgba(131, 217, 193, .12);
-  --tool-action-ring: rgba(131, 217, 193, .42);
   max-width: 1200px;
   padding: 56px 24px 80px;
-}
-
-:root[data-theme="light"] main:has(> .hero) {
-  --tool-action: #087765;
-  --tool-action-hover: #096655;
-  --tool-action-text: #ffffff;
-  --tool-action-soft: rgba(8, 119, 101, .09);
-  --tool-action-ring: rgba(8, 119, 101, .3);
 }
 
 :root[data-theme="nord"] main:has(> .hero) {
@@ -591,4 +578,51 @@ main:has(.growth-controls) .growth-controls > label > select:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
+
+/* Shared workbench layout */
+:root main:has(> .hero){
+  padding-top:26px;
+  --tool-action:var(--brand);
+  --tool-action-hover:color-mix(in srgb,var(--brand) 87%,var(--color-text));
+  --tool-action-text:var(--color-text-inverse);
+  --tool-action-ring:color-mix(in srgb,var(--brand) 30%,transparent);
+  --tool-action-soft:var(--wash);
+}
+:root main:has(> .hero)>.hero{margin:0 auto 30px}
+:root main:has(> .hero)>.hero .hero-eyebrow{border:0;background:none;color:var(--brand);padding:0;font:600 14px/1.5 'Geist',sans-serif;letter-spacing:0;text-transform:none;margin-bottom:12px;animation:none}
+:root main:has(> .hero)>.hero h1{font-size:clamp(35px,4.2vw,56px);letter-spacing:-.05em;line-height:1.09;animation:none;overflow-wrap:anywhere}
+:root main:has(> .hero)>.hero h1 em{-webkit-text-fill-color:var(--brand)}
+:root main:has(> .hero)>.hero p{font-size:17px;line-height:1.52;animation:none}
+main:has(> .hero) .tool-step-number{background:var(--tool-action);color:var(--tool-action-text);border-radius:50%;font-weight:650;letter-spacing:-.06em;font-size:13px}
+main:has(> .hero) .tool-step-copy p{font-size:14px}
+main:has(> .hero) .panel,main:has(> .hero) .growth-controls{box-shadow:0 2px 4px #181d3806}
+main:has(> .hero) .panel-header{background:var(--color-surface);border-bottom-color:var(--color-border)}
+main:has(> .hero) .panel-title{font-size:15px;font-weight:600}
+main:has(> .hero) .actions .btn-convert{font-size:16px;box-shadow:0 3px color-mix(in srgb,var(--tool-action) 70%,black)}
+main:has(> .hero) .actions .btn-secondary{font-size:14px;background:var(--color-surface)}
+main:has(> .hero)>.server-editor[aria-label]{max-width:950px;margin:auto;background:var(--color-surface);padding:clamp(18px,3vw,34px);border:1px solid var(--color-border);border-radius:20px;box-shadow:0 4px 12px #16224106}
+.server-editor .server-processing-note{font-size:14px;line-height:1.6;border:0;color:var(--color-text-muted);background:var(--wash);border-left:3px solid var(--brand);border-radius:4px 10px 10px 4px;padding:14px 18px;margin:0 0 24px}
+main .server-editor .file-input-dropzone{background:var(--color-bg);border:1.5px dashed var(--color-border-bright);min-height:145px;padding:25px;align-content:center}
+main .server-editor .file-input-dropzone:hover,main .server-editor .is-dragging .file-input-dropzone{border-color:var(--tool-action);background:var(--wash)}
+main .server-editor .file-input-icon{background:var(--wash);color:var(--brand);border:none;width:52px;height:52px}
+main .server-editor .file-input-copy strong{font-size:16px}
+main .server-editor .file-input-types{font-size:12px}
+main .server-editor .file-input-browse{font-size:14px;padding:0 20px;min-height:44px}
+main:has(> .hero) .server-editor .actions{margin:24px 0 4px}
+main:has(> .hero) .seo-content{animation:none;margin:58px auto 0;background:none;padding:36px 0 0;max-width:870px;border-radius:0}
+main:has(> .hero) .seo-content h2{font-size:clamp(24px,2.4vw,32px);line-height:1.22;letter-spacing:-.04em;margin:28px 0 14px;overflow-wrap:anywhere}
+main:has(> .hero) .seo-content h2:after,main:has(> .hero) .seo-content h3:before{display:none}
+main:has(> .hero) .seo-content p,main:has(> .hero) .seo-content li{font-size:16px;line-height:1.7;color:var(--color-text-muted)}
+main:has(> .hero) .seo-content a{color:var(--brand)}
+@media(max-width:640px){
+  :root main:has(> .hero){padding:15px 16px 46px}
+  :root main:has(> .hero)>.hero{margin:24px 0;text-align:left}
+  :root main:has(> .hero)>.hero h1{margin-inline:0;text-wrap:pretty}
+  :root main:has(> .hero)>.hero p{font-size:15px;margin-inline:0}
+  main .server-editor .file-input-dropzone{padding:16px}
+  main .server-editor .file-input-icon{width:38px;height:38px}
+  main .server-editor .file-input-copy strong{font-size:14px}
+  .server-editor .server-processing-note{padding:12px;font-size:13px}
+  main .server-editor .file-input-types{font-size:11px}
 }

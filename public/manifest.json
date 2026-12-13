@@ -1,11 +1,11 @@
 {
-  "name": "Utilixio — Free Online Tools",
-  "short_name": "Utilixio",
+  "name": "converterdevtools — Free Online Tools",
+  "short_name": "converterdevtools",
   "description": "Free online tools for PDF, calculators, SEO, AI writing, image converters and more.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#f9f9f5",
+  "theme_color": "#f9f9f5",
   "orientation": "portrait-primary",
   "icons": [
     {

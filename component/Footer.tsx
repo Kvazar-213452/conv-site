@@ -17,7 +17,7 @@ export default function Footer() {
           </Link>
 
           <Link prefetch={false} href={GITHUB}>
-            Github
+            GitHub
           </Link>
 
           <Link prefetch={false} href="/terms-of-service">
@@ -25,7 +25,7 @@ export default function Footer() {
           </Link>
 
           <Link prefetch={false} href="/contacts">
-            Contacts
+            Contact
           </Link>
         </nav>
       </div>

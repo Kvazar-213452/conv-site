@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Utilixio Guides for Files, Calculators and Code",
+    title: "converterdevtools Guides for Files, Calculators and Code",
     description: "Hands-on guides, format comparisons, and practical references for developers.",
     url: PAGE_URL,
     type: "website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Utilixio Guides for Files, Calculators and Code",
+    title: "converterdevtools Guides for Files, Calculators and Code",
     description: "Practical guides for everyday tasks.",
     images: ["/images/blog/blog-cover.webp"],
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const JSONLD = {
   "@context": "https://schema.org",
   "@type": "Blog",
-  name: "Utilixio Guides",
+  name: "converterdevtools Guides",
   url: PAGE_URL,
   description: "Guides, format comparisons, and cheatsheets for everyday tasks.",
   publisher: { "@type": "Organization", name: NAME_MAKE, url: MAIN_DOMEN },

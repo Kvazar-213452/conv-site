@@ -1,20 +1,62 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Timer, Check, FileText, Lock, Zap } from 'lucide-react';
-import { quickPickSlugs, toolCatalog, toolCategories } from '@/lib/tool-catalog';
-import { expansionArticles } from '@/lib/expansion-articles';
+import Image from 'next/image';
+import {ArrowRight, ArrowUpRight, Braces, Camera, Crop, FileStack, FileText, ImageDown, LayoutGrid, LockKeyhole, QrCode, ScanText, Zap} from 'lucide-react';
+import CategoryIcon from '@/component/CategoryIcon';
+import {toolCatalog, toolCategories} from '@/lib/tool-catalog';
+import {blogPosts} from '@/lib/blog-catalog';
+import HomeSearch from '@/component/HomeSearch';
+import {SaveTool} from '@/component/SavedTools';
 import '@/style/main.css';
-import '@/style/catalog.css';
-const quickPicks = quickPickSlugs.map(slug => toolCatalog.find(tool => tool.slug === slug)!);
-const guides = expansionArticles.slice(-10).filter((_, i) => [0, 2, 4, 8].includes(i));
+import '@/style/homepage.css';
+
+const favorites = [
+  ['pdf-merger','Merge PDF','Combine multiple PDFs into one file.',FileStack,'red'],
+  ['image-compressor','Image Compressor','Reduce image size for faster loading.',ImageDown,'mint'],
+  ['json-formatter','JSON Formatter','Format and validate JSON data.',Braces,'violet'],
+  ['qr-code-generator','QR Code Generator','Create a QR code from a link or text.',QrCode,'blue'],
+  ['image-resizer','Image Resizer','Resize images to exact dimensions.',Crop,'gold'],
+  ['word-counter','Word Counter','Count words and characters.',ScanText,'pink'],
+] as const;
+const reads = ['how-to-merge-pdf-files-online','how-to-convert-heic-to-jpg','how-to-format-json'].map(slug=>blogPosts.find(post=>post.slug===slug)!);
+
 export default function HomePage() {
-  return <div className="catalog-home">
-    <section className="catalog-hero" aria-labelledby="home-heading">
-      <div className="catalog-hero-copy"><div className="catalog-eyebrow"><span /> YOUR EVERYDAY TOOLBOX</div><h1 id="home-heading">Free online tools.<br /><em>Less busywork.</em></h1><p>PDF tools, calculators, SEO helpers, AI writing, image converters, JSON formatters, CSS generators and more — all free, no sign-up.</p><div className="catalog-hero-actions"><Link prefetch={false} className="catalog-primary" href="/tools">Find a tool <ArrowRight size={17} aria-hidden="true" /></Link><Link prefetch={false} href="/blog" className="catalog-guide-link">Explore the guides <ArrowUpRight size={16} aria-hidden="true" /></Link></div><div className="catalog-promises"><span><Check size={14} aria-hidden="true" /> No sign-up</span><span><Lock size={14} aria-hidden="true" /> Clear processing notices</span><span><Zap size={14} aria-hidden="true" /> Free to use</span></div></div>
-      <div className="catalog-hero-panel"><div className="catalog-panel-top"><span><i /><i /><i /></span><span>READY WHEN YOU ARE</span></div><div className="catalog-count"><strong>{toolCatalog.length}</strong><span>small tools.<br />A lot of time saved.</span></div><div className="catalog-panel-tags"><span><FileText size={16} aria-hidden="true" /> PDF & images</span><span><Timer size={16} aria-hidden="true" /> Calculators & SEO</span></div><p>{toolCategories.length} categories · One useful place</p></div>
+  return <div className="front-page">
+    <section className="intro" aria-labelledby="home-heading">
+      <div className="intro-copy">
+        <h1 id="home-heading">Everyday tools.<br/><span>One click away.</span></h1>
+        <p>Convert files, edit images, format code and more.<br/>All free, no sign-up required.</p>
+        <HomeSearch count={toolCatalog.length}/>
+        <div className="try-links">Try
+          <Link prefetch={false} href="/tools/word-to-pdf"><FileText size={14}/>Word to PDF</Link>
+          <Link prefetch={false} href="/tools/heic-to-jpg"><Camera size={14}/>HEIC to JPG</Link>
+          <Link prefetch={false} href="/tools/password-generator"><LockKeyhole size={14}/>Password generator</Link>
+        </div>
+      </div>
+      <div className="keypad"><Image src="/keypad.svg" alt="" width={570} height={395} unoptimized preload/></div>
     </section>
-    <section id="tools" className="category-related" aria-labelledby="category-heading"><div className="catalog-section-heading"><h2 id="category-heading">Browse {toolCatalog.length} tools by category</h2><Link prefetch={false} href="/tools">Search all tools <ArrowRight size={15} aria-hidden="true" /></Link></div><div className="category-related-grid">{toolCategories.map(category => <Link prefetch={false} key={category.id} href={`/tools/category/${category.id}`} className="category-related-card"><span className="category-related-symbol" aria-hidden="true">{category.symbol}</span><div><h3>{category.name}</h3><p>{category.description}</p></div><span className="category-related-count">{toolCatalog.filter(tool => tool.category === category.id).length} tools</span></Link>)}</div></section>
-    <section className="catalog-quick" aria-labelledby="quick-heading"><div className="catalog-section-heading"><h2 id="quick-heading">Popular tools</h2><Link prefetch={false} href="/tools">Browse all {toolCatalog.length} <ArrowRight size={15} aria-hidden="true" /></Link></div><div className="catalog-quick-grid">{quickPicks.map((tool, i) => <Link prefetch={false} href={tool.href} key={tool.slug}><span className="catalog-quick-index">0{i + 1}</span><span>{tool.title}</span><ArrowUpRight size={16} aria-hidden="true" /></Link>)}</div></section>
-    <section className="catalog-guides" aria-labelledby="guides-heading"><div className="catalog-section-heading"><div><span className="directory-kicker">A LITTLE CONTEXT HELPS</span><h2 id="guides-heading">Practical guides for the work behind the tools.</h2></div><Link prefetch={false} href="/blog">All guides <ArrowRight size={15} aria-hidden="true" /></Link></div><div className="catalog-guide-grid">{guides.map(article => <Link prefetch={false} href={'/blog/' + article.slug} key={article.slug}><span>DEVELOPER GUIDE <ArrowUpRight size={16} aria-hidden="true" /></span><h3>{article.title}</h3><p>{article.description}</p></Link>)}</div></section>
-    <section className="catalog-about"><h2>One place for everyday tasks</h2><p>Browse {toolCatalog.length} free tools: PDF converters, financial calculators, SEO utilities, AI writing helpers, image editors, JSON formatters, CSS generators and more. Most tools run in your browser — your files stay private. File converters marked Server conversion upload data only when you confirm. No account needed.</p><p>Choose a category above or <Link prefetch={false} href="/tools">search the complete tool library</Link>. For explanations and examples, visit the <Link prefetch={false} href="/blog">guides</Link>.</p></section>
+    <section className="front-section" aria-labelledby="popular">
+      <div className="section-title"><h2 id="popular"><Zap size={27} fill="#ffce51" strokeWidth={2}/>Popular tools</h2>
+        <Link prefetch={false} href="/tools">View all tools <ArrowRight size={17}/></Link>
+      </div>
+      <div className="favorite-grid">{favorites.map(([slug,title,summary,Icon,color])=>
+        <article className="tool-tile" key={slug}>
+          <div className={'tool-pic '+color}><Icon size={25} strokeWidth={2}/></div>
+          <div><h3><Link prefetch={false} href={'/tools/'+slug}>{title}</Link></h3><p>{summary}</p></div>
+          <SaveTool slug={slug} title={title}/>
+        </article>)}</div>
+    </section>
+    <section id="tools" className="front-section" aria-labelledby="categories">
+      <div className="section-title"><h2 id="categories"><LayoutGrid size={24}/>Browse by category</h2></div>
+      <div className="shelf">{toolCategories.map(category=>{
+        return <Link prefetch={false} key={category.id} href={'/tools/category/'+category.id}><CategoryIcon id={category.id}/>{category.name}
+          <span>{toolCatalog.filter(item=>item.category===category.id).length}</span></Link>;
+      })}<Link prefetch={false} className="all-link" href="/tools">All {toolCatalog.length} tools <ArrowRight size={18}/></Link></div>
+    </section>
+    <section className="front-section">
+      <div className="section-title"><h2>Practical guides</h2><Link prefetch={false} href="/blog">All guides <ArrowRight size={17}/></Link></div>
+      <div className="home-reads">{reads.map(post=><Link prefetch={false} href={'/blog/'+post.slug} key={post.slug}>
+        <span>{post.topic}<ArrowUpRight size={18}/></span><h3>{post.title}</h3><p>{post.description}</p>
+      </Link>)}</div>
+    </section>
   </div>;
 }

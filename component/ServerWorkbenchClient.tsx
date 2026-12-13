@@ -35,11 +35,10 @@ export default function ServerWorkbenchClient({slug,tool}:{slug:string;tool:Grow
       <h1>{selectedTool.title}</h1>
       <p>{selectedTool.description}</p>
     </section>
-    <section aria-label={selectedTool.title}>
+    <section className="server-editor" aria-label={selectedTool.title}>
       <p className="server-processing-note">
-        Your input is sent to this site only after you choose <strong>{selectedTool.action}</strong>.
-        The conversion runs for this request and no history is saved. Upload up to 4 MiB
-        combined; Office files have a 2 MiB limit.
+        Your input is sent to this site only when you choose <strong>{selectedTool.action}</strong>. No conversion history is saved.
+        {selectedTool.server!.input === 'files' && ' Upload limit: 4 MiB total (2 MiB for Office files).'}
       </p>
       {selectedTool.server!.warning && <p className="public-format-note"><strong>Before you convert:</strong> {selectedTool.server!.warning}</p>}
 

@@ -5,7 +5,7 @@ import { pageMetadata } from '@/component/ContentSeo';
 
 export const metadata = pageMetadata(
   'Terms of Service',
-  'Read the terms for using Utilixio tools, including acceptable use, ownership of your content and limits on the service.',
+  'Read the terms for using converterdevtools tools, including acceptable use, ownership of your content and limits on the service.',
   '/terms-of-service'
 );
 

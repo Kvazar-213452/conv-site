@@ -88,3 +88,13 @@ for (const path of ['robots.txt', 'sitemap.xml', 'image-sitemap.xml']) {
 }
 assert.ok(urls.every(url => new URL(url).origin === origin));
 console.log('Primary domain verified in robots.txt and both sitemaps.');
+
+const searchIndex = JSON.parse(fs.readFileSync('.next/server/app/tool-index.json.body', 'utf8'));
+const toolsInSitemap = urls.map(url => new URL(url).pathname).filter(path => /^\/tools\/[^/]+$/.test(path));
+assert.deepEqual(searchIndex.map(item => '/tools/' + item.slug).sort(), toolsInSitemap.sort(), 'Search suggestions must cover the full tool catalog');
+assert.ok(searchIndex.every(item => item.title && /^[a-z0-9-]+$/.test(item.slug)));
+assert.ok(homepage.includes('id="home-search"'));
+assert.ok(homepage.includes('href="/icon.svg"'));
+assert.ok(homepage.includes('aria-label="converterdevtools"'));
+assert.ok(!homepage.toLowerCase().includes('utilixio'));
+console.log('Brand and search index verified for ' + searchIndex.length + ' tools.');

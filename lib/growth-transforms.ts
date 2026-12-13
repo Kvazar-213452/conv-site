@@ -674,9 +674,9 @@ export function calendarText(description: string, values: ToolValues, now = new 
   const title = cleanField(values.title, 'Event title'); if (!title) throw new Error('Provide an event title.');
   const start = explicitInstant(values.start ?? ''), end = explicitInstant(values.end ?? ''); if (end <= start) throw new Error('The event end must be later than its start.');
   const timestamp = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-  const uid = cleanField(values.uid, 'UID') || crypto.randomUUID() + '@utilixio.com';
+  const uid = cleanField(values.uid, 'UID') || crypto.randomUUID() + '@converterdevtools.com';
   if (/[\r\n\s]/u.test(uid)) throw new Error('Event UID must not contain whitespace or line breaks.');
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Utilixio//Local Calendar Generator//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:' + escapeCardText(uid), 'DTSTAMP:' + timestamp(now), 'DTSTART:' + timestamp(start), 'DTEND:' + timestamp(end), 'SUMMARY:' + escapeCardText(title)];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//converterdevtools//Local Calendar Generator//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:' + escapeCardText(uid), 'DTSTAMP:' + timestamp(now), 'DTSTART:' + timestamp(start), 'DTEND:' + timestamp(end), 'SUMMARY:' + escapeCardText(title)];
   const location = cleanField(values.location, 'Location'); if (location) lines.push('LOCATION:' + escapeCardText(location));
   if (description) lines.push('DESCRIPTION:' + escapeCardText(cleanField(description, 'Description')));
   return [...lines, 'END:VEVENT', 'END:VCALENDAR'].map(foldContentLine).join('\r\n') + '\r\n';
@@ -1408,7 +1408,7 @@ function inspectHtmlForms(text:string):string {
 function animationCss(values:ToolValues):GrowthResult {
   const effect=choice(values,'effect',['fade','slide','pulse','spin']),duration=number(values,'duration',.1,30),distance=number(values,'distance',0,200),timing=choice(values,'timing',['linear','ease','ease-in','ease-out','ease-in-out']);
   const frames:Record<string,string>={fade:'from { opacity: 0.15; }\n  to { opacity: 1; }',slide:`from { transform: translateX(-${distance}px); }\n  to { transform: translateX(${distance}px); }`,pulse:'from { transform: scale(0.8); }\n  to { transform: scale(1.1); }',spin:'from { transform: rotate(0deg); }\n  to { transform: rotate(360deg); }'};
-  return {text:`.animated-element {\n  animation: utilixio-${effect} ${duration}s ${timing} infinite alternate;\n}\n\n@keyframes utilixio-${effect} {\n  ${frames[effect]}\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .animated-element { animation: none; }\n}`,animation:{effect,duration,distance,timing}};
+  return {text:`.animated-element {\n  animation: converterdevtools-${effect} ${duration}s ${timing} infinite alternate;\n}\n\n@keyframes converterdevtools-${effect} {\n  ${frames[effect]}\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .animated-element { animation: none; }\n}`,animation:{effect,duration,distance,timing}};
 }
 function triangleCss(values:ToolValues):GrowthResult {
   const direction=choice(values,'direction',['up','down','left','right']),width=number(values,'width',1,300),height=number(values,'height',1,300),fill=color(values,'color');

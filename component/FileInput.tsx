@@ -101,7 +101,7 @@ export default function FileInput({
       />
       <span className="file-input-icon" aria-hidden="true"><Upload size={21} strokeWidth={1.8} /></span>
       <div className="file-input-copy">
-        <strong>{dragging ? 'Drop your file here' : 'Drag and drop your file here'}</strong>
+        <strong>{dragging ? 'Drop here' : multiple ? 'Drag and drop files here' : 'Drag and drop your file here'}</strong>
         <span>or browse from your device</span>
       </div>
       <button className="file-input-browse" type="button" disabled={disabled} onClick={() => document.getElementById(id)?.click()}>

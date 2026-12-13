@@ -23,7 +23,7 @@ export default function TermsOfServicePage() {
         </h1>
 
         <p className="home-subtitle">
-          Simple, fair terms for using JSON Converter Toolkit. Free forever, 
+          Simple, fair terms for using converterdevtools. Free forever,
           no hidden fees, no data collection. Read our straightforward policies below.
         </p>
 
@@ -55,7 +55,7 @@ export default function TermsOfServicePage() {
             Agreement Overview
           </h2>
           <p className="home-section-sub">
-            By using JSON Converter Toolkit, you agree to these terms. 
+            By using converterdevtools, you agree to these terms.
             We keep it simple: use our tools responsibly, respect intellectual property, and enjoy unlimited free conversions.
           </p>
         </div>
@@ -109,12 +109,12 @@ export default function TermsOfServicePage() {
         <div className="home-converters-seo">
           <h3 className="home-converters-seo-title">1. Acceptance of Terms</h3>
           <p>
-            <strong>Agreement to Terms:</strong> By accessing or using JSON Converter Toolkit 
+            <strong>Agreement to Terms:</strong> By accessing or using converterdevtools
             (the "Service"), you agree to be bound by these Terms of Service ("Terms"). 
             If you do not agree to these Terms, you may not use the Service.
           </p>
           <p>
-            <strong>Service Description:</strong> JSON Converter Toolkit is a free, browser-based 
+            <strong>Service Description:</strong> converterdevtools is a free, browser-based
             collection of data conversion tools including JSON to YAML, CSV, XML, Prisma schemas, 
             TypeScript interfaces, PostgreSQL INSERT statements, and various text manipulation 
             utilities. Many tools run in your browser; clearly marked server converters process uploaded input on this site’s server.
@@ -250,7 +250,7 @@ export default function TermsOfServicePage() {
           <h3 className="home-converters-seo-title">4. Intellectual Property Rights</h3>
           <p>
             <strong>Our Ownership:</strong> The Service, including all software, code, algorithms, 
-            user interface design, graphics, logos, and documentation, is owned by JSON Converter Toolkit 
+            user interface design, graphics, logos, and documentation, is owned by converterdevtools
             and is protected by copyright, trademark, and other intellectual property laws.
           </p>
           <p>
@@ -264,7 +264,7 @@ export default function TermsOfServicePage() {
             restriction or attribution requirements.
           </p>
           <p>
-            <strong>Trademark Usage:</strong> "JSON Converter Toolkit" and any associated logos or 
+            <strong>Trademark Usage:</strong> "converterdevtools" and any associated logos or
             branding are our trademarks. You may not use these trademarks without our prior written 
             consent, except as necessary to describe your use of the Service.
           </p>
@@ -391,7 +391,7 @@ export default function TermsOfServicePage() {
         <div className="home-converters-seo" style={{ marginTop: '48px' }}>
           <h3 className="home-converters-seo-title">9. Indemnification</h3>
           <p>
-            You agree to indemnify, defend, and hold harmless JSON Converter Toolkit, its operators, 
+            You agree to indemnify, defend, and hold harmless converterdevtools, its operators,
             employees, affiliates, and partners from and against any claims, liabilities, damages, 
             losses, costs, expenses, or fees (including reasonable attorneys' fees) arising from:
           </p>
@@ -422,8 +422,7 @@ export default function TermsOfServicePage() {
             <div className="home-feature-item">
               <h4 className="home-feature-item-title">Governing Law</h4>
               <p className="home-feature-item-desc">
-                These Terms are governed by the laws of the jurisdiction in which JSON Converter 
-                Toolkit operates, without regard to conflict of law principles.
+                These Terms are governed by the laws of the jurisdiction in which converterdevtools operates, without regard to conflict of law principles.
               </p>
             </div>
             <div className="home-feature-item">
@@ -451,7 +450,7 @@ export default function TermsOfServicePage() {
               <h4 className="home-feature-item-title">Entire Agreement</h4>
               <p className="home-feature-item-desc">
                 These Terms and our Privacy Policy constitute the entire agreement between you 
-                and JSON Converter Toolkit regarding the Service.
+                and converterdevtools regarding the Service.
               </p>
             </div>
             <div className="home-feature-item">
@@ -537,7 +536,7 @@ export default function TermsOfServicePage() {
           </h3>
           
           <div className="home-faq-item">
-            <h4 className="home-faq-question">Is JSON Converter Toolkit really free to use?</h4>
+            <h4 className="home-faq-question">Is converterdevtools really free to use?</h4>
             <p className="home-faq-answer">
               Yes, absolutely. All converters are 100% free with no usage limits, no subscription fees, 
               no premium tiers, and no hidden costs. Free forever.
@@ -611,7 +610,7 @@ export default function TermsOfServicePage() {
           <div className="home-faq-item">
             <h4 className="home-faq-question">What law governs these Terms?</h4>
             <p className="home-faq-answer">
-              These Terms are governed by the laws of the jurisdiction where JSON Converter Toolkit 
+              These Terms are governed by the laws of the jurisdiction where converterdevtools
               operates. Specific jurisdiction information is available in Section 9 above.
             </p>
           </div>
@@ -627,7 +626,7 @@ export default function TermsOfServicePage() {
           </p>
           <p>
             <strong>Commercial use is explicitly allowed.</strong> Unlike some free tools that prohibit 
-            commercial use, JSON Converter Toolkit is designed for professional developers. Use our 
+            commercial use, converterdevtools is designed for professional developers. Use our
             JSON to YAML converter, CSV parser, Prisma schema generator, and all other tools in your 
             business projects, client work, and commercial applications without restrictions.
           </p>
@@ -638,7 +637,7 @@ export default function TermsOfServicePage() {
           </p>
           <p>
             <strong>No lock-in or dependency.</strong> Conversion tools work without required
-            accounts or vendor lock-in. You can use JSON Converter Toolkit today and switch to any 
+            accounts or vendor lock-in. You can use converterdevtools today and switch to any
             alternative tomorrow with no migration issues, data export needs, or contract obligations.
           </p>
           <p>

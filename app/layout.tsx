@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { MAIN_DOMEN, NAME_MAKE } from "@/lib/config";
 import Header from "@/component/Header";
-import HeaderSearch from "@/component/HeaderSearch";
 import Footer from "@/component/Footer";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -15,8 +14,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(MAIN_DOMEN),
 
   title: {
-    default: "Utilixio – Free Online Tools for Everyday Tasks",
-    template: "%s | Utilixio",
+    default: "converterdevtools – Free Online Tools for Everyday Tasks",
+    template: "%s | converterdevtools",
   },
 
   description:
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Utilixio – Free Online Tools for Everyday Tasks",
+    title: "converterdevtools – Free Online Tools for Everyday Tasks",
     description:
       "Hundreds of free online tools: PDF, calculators, SEO, AI writing, image converters, JSON formatters and more. No sign-up required.",
     url: MAIN_DOMEN,
@@ -49,57 +48,23 @@ export const metadata: Metadata = {
         url: `${MAIN_DOMEN}og-image.png`,
         width: 1024,
         height: 1024,
-        alt: "Utilixio - Free Online Tools",
+        alt: "converterdevtools - Free Online Tools",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Utilixio – Free Online Tools for Everyday Tasks",
+    title: "converterdevtools – Free Online Tools for Everyday Tasks",
     description:
       "Hundreds of free online tools: PDF, calculators, SEO, AI writing, image converters, JSON formatters and more. No sign-up required."
   }
 };
 
-const themeScript = `(()=>{
-  const labels={dark:"Dark",light:"Light",nord:"Nord",rose:"Rose",matrix:"Matrix"};
-  const symbols={dark:"◐",light:"☼",nord:"❄",rose:"✿",matrix:"⌘"};
-  let current="dark";
-  try { const saved=localStorage.getItem("theme"); if(saved&&Object.prototype.hasOwnProperty.call(labels,saved)) current=saved; } catch {}
-  document.documentElement.dataset.theme=current;
-  document.addEventListener("DOMContentLoaded",()=>{
-    const apply=(theme)=>{
-      if(!Object.prototype.hasOwnProperty.call(labels,theme)) return;
-      current=theme;
-      document.documentElement.dataset.theme=theme;
-      document.querySelectorAll("[data-theme-current]").forEach(node=>node.textContent=labels[theme]);
-      document.querySelectorAll("[data-theme-current-symbol]").forEach(node=>node.textContent=symbols[theme]);
-      document.querySelectorAll("[data-theme-option]").forEach(node=>{
-        const active=node.dataset.themeOption===theme;
-        node.classList.toggle("active",active);
-        node.setAttribute("aria-selected",String(active));
-        const check=node.querySelector(".theme-option-check");
-        if(check) check.textContent=active?"✓":"";
-      });
-    };
-    apply(current);
-    document.addEventListener("click",event=>{
-      if(!(event.target instanceof Element)) return;
-      const option=event.target.closest("[data-theme-option]");
-      if(option){
-        apply(option.dataset.themeOption);
-        try { localStorage.setItem("theme",current); } catch {}
-        option.closest("details")?.removeAttribute("open");
-        return;
-      }
-      if(event.target.closest(".mobile-menu a")) document.querySelector(".mobile-nav-details")?.removeAttribute("open");
-    });
-    document.addEventListener("keydown",event=>{
-      if(event.key==="Escape") document.querySelectorAll("details[open]").forEach(node=>node.removeAttribute("open"));
-    });
-  });
-})();`;
+const themeScript = `try {
+  const theme = localStorage.getItem("theme");
+  if (["light","dark","nord","rose","matrix"].includes(theme)) document.documentElement.dataset.theme=theme;
+} catch {}`;
 
 export default function RootLayout({
   children,
@@ -107,13 +72,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <meta name="theme-color" content="#0f172a" />
+        <meta name="theme-color" content="#f9f9f5" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
@@ -132,7 +97,7 @@ export default function RootLayout({
             { "@type": "WebSite", "@id": MAIN_DOMEN + "#website", name: NAME_MAKE, url: MAIN_DOMEN, inLanguage: "en", publisher: { "@id": MAIN_DOMEN + "#organization" } }
           ]
         }).replace(/</g, "\\u003c") }} />
-        <Header search={<HeaderSearch />} />
+        <Header />
         <div className="page-wrapper">
           <main>{children}</main>
         </div>

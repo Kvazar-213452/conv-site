@@ -1,75 +1,60 @@
-import type { ReactNode } from 'react';
+'use client';
 import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useRef } from 'react';
+import { BookOpen, Check, ChevronDown, LayoutGrid, Menu, Moon, Search, Sun } from 'lucide-react';
+import { SavedTools } from './SavedTools';
 import { THEMES } from '@/lib/const';
 import '@/style/header.css';
 
-const themeSymbols: Record<keyof typeof THEMES, string> = {
-  dark: '◐',
-  light: '☼',
-  nord: '❄',
-  rose: '✿',
-  matrix: '⌘',
-};
-
-function ThemeOptions({ mobile = false }: { mobile?: boolean }) {
-  return (Object.entries(THEMES) as [keyof typeof THEMES, { label: string }][]).map(([key, theme]) => (
-    <button
-      key={key}
-      type="button"
-      className={mobile ? 'mobile-theme-btn' : 'theme-option'}
-      data-theme-option={key}
-      role="option"
-      aria-selected={key === 'dark'}
-    >
-      <span className={mobile ? 'mobile-theme-btn-icon' : 'theme-option-icon'} aria-hidden="true">{themeSymbols[key]}</span>
-      {theme.label}
-      {!mobile && <span className="theme-option-check" aria-hidden="true">{key === 'dark' ? '✓' : ''}</span>}
-    </button>
-  ));
-}
-
-export default function Header({ search }: { search: ReactNode }) {
-  return (
-    <header className="header">
-      <div className="header-inner">
-        <Link prefetch={false} href="/" className="logo">
-          <span className="logo-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM11.5 9v2.5H9v2h2.5V16h2v-2.5H16v-2h-2.5V9z" /></svg>
-          </span>
-          <span className="logo-name">Utilixio</span>
-          <span className="logo-badge">FREE</span>
-        </Link>
-
-        <nav className="nav-desktop" aria-label="Main navigation">
-          <Link prefetch={false} href="/#tools">Browse tools</Link>
-          <Link prefetch={false} href="/blog">Guides</Link>
-          <Link prefetch={false} href="/contacts">Contacts</Link>
-          {search}
-          <details className="theme-switcher">
-            <summary className="btn-theme" aria-label="Choose color theme">
-              <span data-theme-current-symbol aria-hidden="true">{themeSymbols.dark}</span>
-              <span data-theme-current>Dark</span>
-              <span className="btn-theme-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div className="theme-dropdown" role="listbox" aria-label="Choose theme"><ThemeOptions /></div>
-          </details>
-        </nav>
-
-        <details className="mobile-nav-details">
-          <summary className="burger" aria-label="Open main menu">
-            <span className="burger-line" /><span className="burger-line" /><span className="burger-line" />
-          </summary>
-          <nav id="mobile-nav" className="mobile-menu" aria-label="Mobile navigation">
-            <Link prefetch={false} href="/#tools">Browse tools</Link>
-            <Link prefetch={false} href="/blog">Guides</Link>
-            <Link prefetch={false} href="/contacts">Contacts</Link>
-            <details className="mobile-theme-section">
-              <summary className="mobile-theme-label">Choose a color theme: <span data-theme-current>Dark</span></summary>
-              <div className="mobile-theme-grid" role="listbox" aria-label="Choose theme"><ThemeOptions mobile /></div>
-            </details>
-          </nav>
+export default function Header() {
+  const router = useRouter();
+  const path = usePathname();
+  const header = useRef<HTMLElement>(null);
+  useEffect(()=>{
+    function close(event:Event) {
+      header.current?.querySelectorAll('details[open]').forEach(menu=>{
+        if (!(event.target instanceof Node && menu.contains(event.target)) || (event.target instanceof Element && event.target.closest('a'))) menu.removeAttribute('open');
+      });
+    }
+    function shortcut(event:KeyboardEvent) {
+      if(event.key==='Escape') header.current?.querySelectorAll('details[open]').forEach(menu=>menu.removeAttribute('open'));
+      if(event.key!=='/' || event.ctrlKey || event.metaKey || event.altKey || document.querySelector('dialog[open]')) return;
+      if(event.target instanceof HTMLElement && (event.target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)))return;
+      event.preventDefault();
+      const input=document.getElementById('home-search') ?? document.getElementById('tool-search');
+      if(input)input.focus(); else router.push('/tools#tool-search');
+    }
+    document.addEventListener('click',close);
+    document.addEventListener('keydown',shortcut);
+    return ()=>{document.removeEventListener('click',close);document.removeEventListener('keydown',shortcut);};
+  },[router]);
+  const navigation = <>
+    <Link prefetch={false} href="/tools" aria-current={path.startsWith('/tools')?'page':undefined}><LayoutGrid size={17}/>All tools</Link>
+    <Link prefetch={false} href="/blog" aria-current={path.startsWith('/blog')?'page':undefined}><BookOpen size={18}/>Guides</Link>
+  </>;
+  return <header className="site-head" ref={header}>
+    <div className="head-inner">
+      <Link prefetch={false} href="/" className="wordmark" aria-label="converterdevtools"><i/>converter<span>devtools</span></Link>
+      <nav className="head-nav" aria-label="Main navigation">{navigation}</nav>
+      <div className="head-actions">
+        {path!=='/' && path!=='/tools' && <Link prefetch={false} className="nav-action head-search" href="/tools#tool-search" aria-label="Search tools"><Search size={18}/><kbd>/</kbd></Link>}
+        <SavedTools/>
+        <details className="theme-picker">
+          <summary aria-label="Choose theme"><Sun className="day" size={20}/><Moon className="night" size={19}/><ChevronDown size={14}/></summary>
+          <div className="head-popover">
+            {Object.entries(THEMES).map(([id,theme])=><button key={id} data-choice={id} onClick={e=>{
+              document.documentElement.dataset.theme=id;
+              try { localStorage.setItem('theme',id); } catch {}
+              e.currentTarget.closest('details')?.removeAttribute('open');
+            }}><i/>{theme.label}<Check size={16}/></button>)}
+          </div>
+        </details>
+        <details className="compact-menu">
+          <summary aria-label="Navigation"><Menu size={22}/></summary>
+          <nav className="head-popover" aria-label="Mobile navigation">{navigation}<Link prefetch={false} href="/contacts">Contact</Link></nav>
         </details>
       </div>
-    </header>
-  );
+    </div>
+  </header>;
 }

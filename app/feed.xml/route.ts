@@ -19,7 +19,7 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Utilixio — Practical Guides</title>
+    <title>converterdevtools — Practical Guides</title>
     <link>${SITE}/blog</link>
     <description>How-to guides for everyday online tools: PDF, calculators, SEO, coding, AI writing and more.</description>
     <language>en</language>

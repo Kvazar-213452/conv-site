@@ -363,3 +363,37 @@ body {
     animation: fadeIn .35s ease;
 }
 
+
+:root{
+    --brand:var(--color-accent);
+    --wash:color-mix(in srgb,var(--brand) 9%,var(--color-surface));
+    --lift:0 12px 36px #10172f18,0 2px 6px #10172f09;
+}
+:root[data-theme=light]{
+    --color-bg:#f9f9f5;
+    --color-bg-header:#f9f9f5;
+    --color-surface:#fff;
+    --color-text:#141827;
+    --color-text-muted:#555c6d;
+    --color-text-dim:#626978;
+    --color-border:#dedfdc;
+    --color-border-bright:#c7c9cd;
+    --color-accent:#284fe0;
+    --color-accent-soft:#edf1ff;
+    --color-accent-soft-hover:#e3eaff;
+    --brand:#2f55ec;
+}
+:root[data-theme=dark]{
+    --color-bg:#111420;
+    --color-surface:#1b2030;
+    --color-border:#303649;
+    --color-border-bright:#414962;
+    --color-text-muted:#b1bad0;
+    --color-text-dim:#9ca7c3;
+    --brand:#92aaff;
+}
+:root[data-theme=rose]{--brand:#f4aac7}
+:root[data-theme=nord]{--brand:#9cd9f1}
+:root[data-theme=matrix]{--brand:#59f18a}
+html,body{overflow-x:clip}
+:root .page-wrapper{animation:none}

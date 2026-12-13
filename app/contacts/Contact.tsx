@@ -23,7 +23,7 @@ export default function ContactPage() {
         </h1>
 
         <p className="home-subtitle">
-          Have questions about JSON Converter Toolkit? Need help with conversions? 
+          Have questions about converterdevtools? Need help with conversions?
           Want to report a bug or suggest a feature? We'd love to hear from you.
         </p>
 
@@ -464,7 +464,7 @@ export default function ContactPage() {
             about our client-side architecture and zero-data-collection model.
           </p>
           <p>
-            <strong>Global accessibility.</strong> JSON Converter Toolkit serves developers worldwide. 
+            <strong>Global accessibility.</strong> converterdevtools serves developers worldwide.
             While our primary support language is English, we welcome messages in other languages and 
             will do our best to provide helpful responses. Our tools work in any language and support 
             Unicode characters in all converters.

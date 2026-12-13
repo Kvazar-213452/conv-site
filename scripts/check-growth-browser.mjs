@@ -8,7 +8,7 @@ import pngjs from 'pngjs';
 import { readRegistry } from './content-registry.mjs';
 const executable = process.env.CHROME_BIN || '/home/sonar/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome';
 const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:3100';
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'utilixio-browser-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'converterdevtools-browser-'));
 const browser = spawn(executable, ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--no-first-run','--no-default-browser-check','--remote-debugging-pipe',`--user-data-dir=${profile}`], { stdio:['ignore','ignore','pipe','pipe','pipe'] });
 let nextId = 0, buffer = '', stderr = '';
 const pending = new Map(), listeners = [];
@@ -137,7 +137,7 @@ assert len(json.loads(z.read('site.webmanifest'))['icons'])==2
   await call('Fetch.enable',{patterns:[{urlPattern:'*'}]});
   const tools=readRegistry('lib/growth-tools.ts');
   const total=72+readRegistry('lib/expansion-tools.ts').length+tools.length;
-  const recentCount=1;
+
   for(const tool of tools){
     await call('Page.navigate',{url:origin+'/tools/'+tool.slug});
     await waitFor(`document.querySelector('h1')?.textContent === ${JSON.stringify(tool.title)}`);
@@ -199,7 +199,7 @@ assert len(json.loads(z.read('site.webmanifest'))['icons'])==2
       assert.equal(await evaluate(`window.__downloadName`),'srt-to-vtt.vtt');checks++;
     }
     if(tool.slug==='css-keyframes-generator'){
-      assert.equal(await evaluate(`getComputedStyle(document.querySelector('.animation-demo')).animationName`),'utilixio-slide');checks++;
+      assert.equal(await evaluate(`getComputedStyle(document.querySelector('.animation-demo')).animationName`),'converterdevtools-slide');checks++;
       await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
       assert.equal(await evaluate(`getComputedStyle(document.querySelector('.animation-demo')).animationName`),'none');checks++;
       await call('Emulation.setEmulatedMedia',{features:[]});
@@ -228,10 +228,11 @@ assert len(json.loads(z.read('site.webmanifest'))['icons'])==2
     checks++;
   }
   await call('Emulation.setDeviceMetricsOverride',{width:1360,height:1000,deviceScaleFactor:1,mobile:false});
-  await call('Page.navigate',{url:origin+'/'});
+  await call('Page.navigate',{url:origin+'/tools'});
   await waitFor(`!!document.querySelector('#tool-search') && Object.keys(document.querySelector('#tool-search')).some(k=>k.startsWith('__reactProps'))`);
+  const recentCount=await evaluate(`document.querySelectorAll('.directory-new').length`);
   assert.equal(await evaluate(`document.querySelectorAll('.directory-card').length`),total); checks++;
-  assert.equal(await evaluate(`document.querySelectorAll('.directory-group').length`),9); checks++;
+  assert.equal(await evaluate(`document.querySelectorAll('.directory-group').length`),11); checks++;
   assert.equal(await evaluate(`document.querySelectorAll('.directory-group[open]').length`),0); checks++;
   await call('Input.dispatchKeyEvent',{type:'keyDown',key:'/',code:'Slash'});
   await call('Input.dispatchKeyEvent',{type:'keyUp',key:'/',code:'Slash'});
@@ -247,7 +248,7 @@ assert len(json.loads(z.read('site.webmanifest'))['icons'])==2
   await evaluate(`document.querySelector('.directory-empty button').click()`);
   await waitFor(`document.querySelectorAll('.directory-card').length===${total}`);
   await evaluate(`Array.from(document.querySelectorAll('.directory-categories button')).find(b=>b.textContent.startsWith('PDF, photos & media')).click()`);
-  await waitFor(`document.querySelectorAll('.directory-card').length===64`);
+  await waitFor(`document.querySelectorAll('.directory-card').length===153`);
   assert.equal(await evaluate(`document.querySelector('.directory-group').open`),true); checks++;
   await evaluate(`document.querySelector('.directory-categories button').click();document.querySelector('.directory-recent input').click()`);
   await waitFor(`document.querySelectorAll('.directory-card').length===${recentCount}`); checks++;
@@ -257,19 +258,19 @@ assert len(json.loads(z.read('site.webmanifest'))['icons'])==2
   assert.equal(await evaluate(`document.querySelector('.directory-group').open`),true); checks++;
   await evaluate(`document.querySelector('.directory-group summary').click()`);
   await evaluate(`new Promise(resolve=>setTimeout(resolve,450))`);
-  const desktop=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync('/tmp/utilixio-home-desktop.png',Buffer.from(desktop.data,'base64'));
+  const desktop=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync('/tmp/converterdevtools-home-desktop.png',Buffer.from(desktop.data,'base64'));
   // Responsive rendering: the generated controls, editors and image previews fit a phone viewport.
   await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   for(const slug of ['image-resizer','css-border-radius-generator','list-compare','qr-code-generator','favicon-generator','json-patch-tester','css-grid-generator','html-link-extractor','bcrypt-generator','image-color-picker','image-to-pdf','css-flexbox-generator','cubic-bezier-generator','srt-to-vtt','csv-join','xpath-tester','text-find-replace','semver-compare','business-days-calculator','unit-converter','csv-unpivot','css-keyframes-generator','css-triangle-generator','css-filter-generator','pdf-merger','docx-converter','text-to-pdf','text-encoding-converter','pdf-form-filler','zip-extractor','wav-normalizer','markdown-to-docx','json-schema-validator','env-diff','color-harmony-generator','css-media-query-generator','matrix-calculator','css-pattern-generator','fraction-calculator','curl-command-builder','image-to-text','passport-photo-maker','gpa-calculator','recipe-scaler','loan-calculator','stopwatch-timer','home']){
     await call('Page.navigate',{url:slug==='home'?origin+'/':origin+'/tools/'+slug});
-    await waitFor(`document.querySelector('h1') && document.querySelector('h1').textContent === ${JSON.stringify(slug==='home'?'Free online tools.Less busywork.':tools.find(t=>t.slug===slug).title)}`);
+    await waitFor(`document.querySelector('h1') && document.querySelector('h1').textContent === ${JSON.stringify(slug==='home'?'Everyday tools.One click away.':tools.find(t=>t.slug===slug).title)}`);
     const sizes=await evaluate(`({scroll:document.documentElement.scrollWidth,width:window.innerWidth})`);
     assert.ok(sizes.scroll<=sizes.width+1,slug+': mobile horizontal overflow '+JSON.stringify(sizes));checks++;
     if(slug==='home'){
       await evaluate(`new Promise(resolve=>setTimeout(resolve,450))`);
-      const shot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync('/tmp/utilixio-home-mobile.png',Buffer.from(shot.data,'base64'));
+      const shot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync('/tmp/converterdevtools-home-mobile.png',Buffer.from(shot.data,'base64'));
       await evaluate(`document.documentElement.dataset.theme='light'`);
-      const light=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync('/tmp/utilixio-home-light.png',Buffer.from(light.data,'base64'));
+      const light=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync('/tmp/converterdevtools-home-light.png',Buffer.from(light.data,'base64'));
     }
   }
   assert.deepEqual(errors,[],'Browser runtime exceptions');

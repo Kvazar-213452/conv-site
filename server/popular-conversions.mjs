@@ -26,7 +26,7 @@ async function pdfTask(slug,bytes,values,h){
     }
     h.ensure(source.numPages<=20,'Rendering supports at most 20 PDF pages.');
     if(slug==='pdf-to-powerpoint'){
-      const {default:PptxGenJS}=await import('pptxgenjs'),pptx=new PptxGenJS();const first=await source.getPage(1),view=first.getViewport({scale:1}),w=10,ht=10*view.height/view.width;h.ensure(ht>=1&&ht<=30,'Use ordinary page proportions for PowerPoint export.');pptx.defineLayout({name:'PDF',width:w,height:ht});pptx.layout='PDF';pptx.author='Utilixio';pptx.subject='PDF pages as slide images';let total=0;
+      const {default:PptxGenJS}=await import('pptxgenjs'),pptx=new PptxGenJS();const first=await source.getPage(1),view=first.getViewport({scale:1}),w=10,ht=10*view.height/view.width;h.ensure(ht>=1&&ht<=30,'Use ordinary page proportions for PowerPoint export.');pptx.defineLayout({name:'PDF',width:w,height:ht});pptx.layout='PDF';pptx.author='converterdevtools';pptx.subject='PDF pages as slide images';let total=0;
       for(let i=1;i<=source.numPages;i++){const image=await renderPage(source,i,1.5,h);h.ensure((total+=image.bytes.length)<=4*1024*1024,'Rendered slide images exceed 4 MiB.');const ratio=Math.min(w/image.width,ht/image.height),iw=image.width*ratio,ih=image.height*ratio;pptx.addSlide().addImage({data:'image/png;base64,'+image.bytes.toString('base64'),x:(w-iw)/2,y:(ht-ih)/2,w:iw,h:ih});}
       return h.binaryResult(await pptx.write({outputType:'nodebuffer',compression:true}),'converted.pptx','application/vnd.openxmlformats-officedocument.presentationml.presentation');
     }

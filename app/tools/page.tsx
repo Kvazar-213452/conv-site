@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import ToolDirectory from '@/component/ToolDirectory';
 import { pageMetadata } from '@/component/ContentSeo';
 import { toolCatalog } from '@/lib/tool-catalog';
@@ -16,16 +15,10 @@ export const metadata = pageMetadata(
 export default function ToolsPage() {
   return (
     <div className="catalog-home">
-      <section className="category-hero" aria-labelledby="tools-heading">
-        <nav className="category-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link><span>/</span><span>Tools</span>
-        </nav>
-        <div className="category-heading">
-          <span className="directory-kicker">UTILIXIO TOOL LIBRARY</span>
-          <h1 id="tools-heading">Find the right tool for the task</h1>
-          <p>Search {toolCatalog.length} free tools by name, file type or task. Convert files, calculate costs, edit text and more.</p>
-        </div>
-      </section>
+      <header className="library-title">
+        <h1>All <span>tools</span></h1>
+        <p>Browse {toolCatalog.length} free tools by task, file type or category.</p>
+      </header>
       <ToolDirectory tools={toolCatalog} />
     </div>
   );

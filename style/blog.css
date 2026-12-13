@@ -17,3 +17,31 @@
 @media(prefers-reduced-motion:reduce){.blog-shell *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .blog-shell .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+main .blog-shell{--journal-accent:var(--brand);--journal-serif:'Geist',sans-serif}
+.journal-index .journal-intro{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:16px 0 0;border:0;margin:0 0 32px}
+.journal-index .journal-intro h1,.blog-shell .journal-article-header h1{font-weight:700;font-size:clamp(36px,4.4vw,58px);letter-spacing:-.05em;line-height:1.1}
+.journal-intro h1 span{color:var(--brand)}
+.journal-index .journal-intro p{margin:12px 0 0;color:var(--color-text-muted);font-size:17px;line-height:1.5}
+.journal-index .journal-search{display:flex;align-items:center;gap:12px;width:min(360px,100%);background:var(--color-surface);border:1.5px solid var(--color-text);border-radius:12px;box-shadow:0 3px var(--color-text);min-height:54px;padding:0 16px}
+.journal-index .journal-search input{font-size:16px;min-width:0;width:100%;padding:0;background:none;border:0;color:var(--color-text)}
+.journal-index .journal-feature{grid-template-columns:1fr 1fr;border-radius:20px;margin:0 0 48px;overflow:hidden}
+.journal-index .journal-feature-copy h2{font-size:clamp(26px,3vw,40px);font-weight:660;line-height:1.16;letter-spacing:-.04em}
+.journal-index .journal-feature-image{min-height:310px}
+.journal-index .journal-library>h2,.blog-shell .journal-related>h2{font-size:27px;font-weight:670;letter-spacing:-.04em;margin-bottom:16px}
+.journal-index .journal-topics{margin-bottom:20px}
+.journal-index .journal-topics button{font-size:14px;min-height:38px}
+.journal-index .journal-grid{gap:16px}
+.journal-index .journal-card{padding:20px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:14px}
+.journal-index .journal-card:hover{border-color:var(--brand)}
+.journal-index .journal-card-copy{padding:0}
+.blog-shell .journal-card h3{font-weight:630;letter-spacing:-.027em;font-size:20px;line-height:1.32}
+.blog-shell .journal-card p{font-size:14px}
+.journal-prose section h2{font-weight:640;letter-spacing:-.035em}
+@media(max-width:800px){
+ .journal-index .journal-intro{flex-direction:column;align-items:stretch}
+ .journal-index .journal-search{width:100%;max-width:none}
+ .journal-index .journal-feature{grid-template-columns:1fr}
+ .journal-index .journal-feature-image{min-height:0;aspect-ratio:2}
+ .journal-index .journal-feature-copy{padding:20px}
+}

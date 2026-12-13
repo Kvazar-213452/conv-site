@@ -4378,7 +4378,7 @@ export const growthTools: GrowthTool[] = [
     "title": "INI to JSON Converter",
     "description": "Convert sectioned INI configuration to JSON while preserving string values and catching duplicate keys.",
     "kind": "text",
-    "example": "; Application configuration\nname=Utilixio\n[server]\nhost=localhost\nport=3000\n[features]\ncache=true",
+    "example": "; Application configuration\nname=converterdevtools\n[server]\nhost=localhost\nport=3000\n[features]\ncache=true",
     "action": "Run INI to JSON Converter",
     "extension": "json",
     "fields": [],
@@ -7060,7 +7060,7 @@ export const growthTools: GrowthTool[] = [
     "server": {
       "input": "text"
     },
-    "example": "// Development settings\n{ app: 'Utilixio', enabled: true, ports: [3000, 3001,], }",
+    "example": "// Development settings\n{ app: 'converterdevtools', enabled: true, ports: [3000, 3001,], }",
     "fields": [],
     "action": "Convert on server",
     "extension": "json",
@@ -7097,7 +7097,7 @@ export const growthTools: GrowthTool[] = [
     "server": {
       "input": "text"
     },
-    "example": "{\"app\":{\"name\":\"Utilixio\",\"enabled\":true},\"server\":{\"port\":3000,\"hosts\":[\"localhost\",\"example.com\"]}}",
+    "example": "{\"app\":{\"name\":\"converterdevtools\",\"enabled\":true},\"server\":{\"port\":3000,\"hosts\":[\"localhost\",\"example.com\"]}}",
     "fields": [],
     "action": "Convert on server",
     "extension": "toml",
@@ -8406,7 +8406,7 @@ export const growthTools: GrowthTool[] = [
     "title": "XML Property List and JSON Converter",
     "description": "Convert JSON to an XML plist or parse supported XML plist values into JSON without fetching its DTD.",
     "kind": "graphic",
-    "example": "{\"name\":\"Utilixio\",\"enabled\":true,\"ports\":[3000,3001]}",
+    "example": "{\"name\":\"converterdevtools\",\"enabled\":true,\"ports\":[3000,3001]}",
     "fields": [
       {
         "key": "direction",
@@ -8875,7 +8875,7 @@ export const growthTools: GrowthTool[] = [
     "title": "Environment File Diff",
     "description": "Compare single-line .env assignments locally, report missing or changed keys and hide values by default.",
     "kind": "text",
-    "example": "APP_NAME=Utilixio\nPORT=3000\nTOKEN=\"example-only\"",
+    "example": "APP_NAME=converterdevtools\nPORT=3000\nTOKEN=\"example-only\"",
     "fields": [
       {
         "key": "showValues",
@@ -8910,7 +8910,7 @@ export const growthTools: GrowthTool[] = [
       "/tools/text-diff"
     ],
     "modified": "2026-11-06",
-    "exampleB": "APP_NAME=Utilixio\nPORT=8080\nREGION=eu",
+    "exampleB": "APP_NAME=converterdevtools\nPORT=8080\nREGION=eu",
     "inputLabel": "Before .env",
     "secondInputLabel": "After .env"
   },

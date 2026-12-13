@@ -51,10 +51,10 @@
 .animation-preview-stage { min-height: 180px; padding-block: 3rem 1rem; }
 .animation-preview-stage p { margin-top: 2rem; text-align: center; color: var(--color-text-muted); font-size: .85rem; }
 .animation-demo { padding: 1rem; border-radius: 12px; background: var(--color-accent); color: white; animation-iteration-count: infinite; animation-direction: alternate; }
-@keyframes utilixio-fade { from { opacity: .15; } to { opacity: 1; } }
-@keyframes utilixio-slide { from { transform: translateX(calc(-1 * var(--animation-distance))); } to { transform: translateX(var(--animation-distance)); } }
-@keyframes utilixio-pulse { from { transform: scale(.8); } to { transform: scale(1.1); } }
-@keyframes utilixio-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes converterdevtools-fade { from { opacity: .15; } to { opacity: 1; } }
+@keyframes converterdevtools-slide { from { transform: translateX(calc(-1 * var(--animation-distance))); } to { transform: translateX(var(--animation-distance)); } }
+@keyframes converterdevtools-pulse { from { transform: scale(.8); } to { transform: scale(1.1); } }
+@keyframes converterdevtools-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .animation-demo { animation: none !important; } }
 .server-processing-note { margin: 1rem 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: 10px; color: var(--color-text-muted); line-height: 1.6; }
 .server-file-list { padding-left: 1.25rem; width: 100%; }
