@@ -113,7 +113,7 @@ export const dailyTools: GrowthTool[] = specs.map(spec => ({
   title: spec.title,
   description: spec.description,
   kind: spec.kind ?? 'design',
-  example: '',
+  example: spec.kind==='text' ? '12, 14, 14, 18, 22' : '',
   inputLabel: spec.inputLabel,
   reference: spec.reference,
   action: spec.action,

@@ -37,14 +37,14 @@ function WifiQr({ tool }: { tool: (typeof growthTools)[number] }) {
   return <>
     <ToolHero tool={tool} />
     <section aria-label={tool.title}>
-      <ToolStepHeading number={1} title="Enter your WiFi details" description="These details are encoded in the QR code and stay in this browser." />
-      <div className="growth-controls">
+      <ToolStepHeading number={1} title="Enter your WiFi details" description="Enter a network name and password, or select an open network. Anyone with this QR code can join." />
+      <div className="growth-controls" onChange={()=>{setResult(null);setError('')}}>
         <label>WiFi network name (SSID)<input autoComplete="off" maxLength={32} value={ssid} onChange={e=>setSsid(e.target.value)} /></label>
         {security!=='nopass'&&<label>WiFi password<input autoComplete="new-password" type="password" maxLength={63} value={password} onChange={e=>setPassword(e.target.value)} /></label>}
         <label>Security<select value={security} onChange={e=>setSecurity(e.target.value)}><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">Open network</option></select></label>
         <label className="quick-check">Hidden network<input type="checkbox" checked={hidden} onChange={e=>setHidden(e.target.checked)} /></label>
       </div>
-      <div className="actions"><button className="btn-convert" disabled={busy} onClick={create}>{busy?'Creating…':tool.action}</button></div>
+      <div className="actions"><button className="btn-convert" disabled={busy||!ssid.trim()||(security!=='nopass'&&!password)} onClick={create}>{busy?'Creating…':tool.action}</button></div>
       {error&&<p className="error-bar" role="alert">{error}</p>}
       {result&&<div aria-live="polite"><ToolStepHeading number={2} title="Your WiFi QR code is ready" description="Scan it with a second device before you share it." /><div className="qr-preview"><img src={result.png} width="480" height="480" alt="WiFi connection QR code" /></div><div className="actions"><button className="btn-convert" onClick={()=>downloadBlob(new Blob([Uint8Array.from(atob(result.png.split(',')[1]),c=>c.charCodeAt(0))],{type:'image/png'}),'wifi-qr.png')}>Download PNG</button><button className="btn-secondary" onClick={()=>downloadBlob(new Blob([result.svg],{type:'image/svg+xml'}),'wifi-qr.svg')}>Download SVG</button></div></div>}
     </section>
@@ -91,7 +91,7 @@ function CurrencyConverter({ tool }: { tool: (typeof growthTools)[number] }) {
   }
   return <><ToolHero tool={tool}/><section aria-label={tool.title}>
     <ToolStepHeading number={1} title="Choose currencies and amount" description="The rate request goes to the public Frankfurter service when you convert." />
-    <div className="growth-controls currency-fields"><label>Amount<input type="number" min="0" step="any" value={amount} onChange={e=>setAmount(e.target.value)}/></label><label>From<select value={from} onChange={e=>setFrom(e.target.value)}>{CURRENCIES.map(c=><option key={c}>{c}</option>)}</select></label><label>To<select value={to} onChange={e=>setTo(e.target.value)}>{CURRENCIES.map(c=><option key={c}>{c}</option>)}</select></label></div>
+    <div className="growth-controls currency-fields" onChange={()=>{setResult('');setError('')}}><label>Amount<input type="number" min="0" step="any" value={amount} onChange={e=>setAmount(e.target.value)}/></label><label>From<select value={from} onChange={e=>setFrom(e.target.value)}>{CURRENCIES.map(c=><option key={c}>{c}</option>)}</select></label><label>To<select value={to} onChange={e=>setTo(e.target.value)}>{CURRENCIES.map(c=><option key={c}>{c}</option>)}</select></label></div>
     <div className="actions"><button className="btn-convert" disabled={busy} onClick={convert}>{busy?'Getting rate…':tool.action}</button></div>
     {error&&<p role="alert" className="error-bar">{error}</p>}{result&&<div aria-live="polite"><ToolStepHeading number={2} title="Conversion result" description={`Reference rate date: ${rateDate}. Rates can differ from card and bank rates.`}/><p className="growth-status"><strong>{result}</strong></p></div>}
   </section></>;

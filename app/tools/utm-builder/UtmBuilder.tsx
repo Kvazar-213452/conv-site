@@ -71,12 +71,12 @@ export default function UtmBuilder() {
         <div style={{ border: "1px solid var(--color-border)", borderRadius: 12, background: "var(--color-surface)", padding: 20, display: "flex", flexDirection: "column", gap: 16 }}>
           {fields.map(({ key, label, required, placeholder, help }) => (
             <div key={key}>
-              <label style={{ display: "block", fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-text-muted)", marginBottom: 6 }}>
+              <label htmlFor={"utm-"+key} style={{ display: "block", fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-text-muted)", marginBottom: 6 }}>
                 {label} {required && <span style={{ color: "var(--color-error)" }}>*</span>}
               </label>
               <input
                 type="text"
-                value={params[key]}
+                id={"utm-"+key} value={params[key]}
                 onChange={(e) => setField(key, e.target.value)}
                 placeholder={placeholder}
                 style={{ width: "100%", padding: "10px 14px", fontSize: 14, fontFamily: "'Geist Mono', monospace", background: "var(--color-accent-soft)", border: "1px solid var(--color-border-bright)", borderRadius: 8, color: "var(--color-text)", boxSizing: "border-box" }}

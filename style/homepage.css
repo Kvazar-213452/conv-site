@@ -5,9 +5,6 @@ main:has(.front-page){padding-block:0 64px}
 .intro h1{font-size:clamp(46px,5.42vw,76px);font-weight:715;line-height:1.025;letter-spacing:-.051em}
 .intro h1 span{color:var(--brand)}
 .intro p{font-size:clamp(17px,1.42vw,20px);line-height:1.55;color:var(--color-text-muted);letter-spacing:-.025em;margin:23px 0 28px}
-.keypad{position:relative}
-.keypad:before{content:'';position:absolute;inset:-8% -4%;background:radial-gradient(var(--color-border-bright) .95px,transparent 1.15px) center /16px 16px;mask-image:radial-gradient(ellipse,#000 38%,transparent 73%)}
-.keypad img{width:100%;height:auto;position:relative;display:block}
 .home-search{position:relative;display:flex;gap:14px;align-items:center;background:var(--color-surface);border:1.6px solid var(--color-text);box-shadow:0 3px 0 var(--color-text);padding:8px 9px 8px 19px;border-radius:15px;max-width:555px}
 .home-search:focus-within{border-color:var(--brand);box-shadow:0 3px 0 var(--brand)}
 .home-search input{flex:1;min-width:0;font:inherit;font-size:18px;background:transparent;color:inherit;border:0;outline:none!important;align-self:stretch}
@@ -65,7 +62,6 @@ main:has(.front-page){padding-block:0 64px}
   main:has(.front-page){padding-inline:18px}
   .intro{display:block;position:relative;padding:38px 0 28px}
   .intro h1{font-size:clamp(29px,8.25vw,52px);line-height:1.08;letter-spacing:-.045em}
-  .keypad{position:absolute;width:34%;right:-2%;top:33px;pointer-events:none}
   .intro p{font-size:16px;margin:17px 0 20px}
   .home-search{gap:10px;padding:7px 7px 7px 14px;max-width:none;border-radius:12px}
   .home-search button{width:38px;height:38px}
@@ -82,4 +78,23 @@ main:has(.front-page){padding-block:0 64px}
   .tool-tile{padding:16px 40px 16px 15px;gap:13px;align-items:center;border-radius:13px}
   .tool-tile .save-tool{right:5px;top:calc(50% - 19px)}
   .tool-tile p{font-size:13px;margin-top:3px}
+}
+.task-finder{border:1px solid var(--color-border-bright);border-radius:22px;padding:clamp(18px,2.1vw,30px);background:var(--color-surface);box-shadow:0 6px 0 var(--wash)}
+.task-finder h2{font-size:21px;letter-spacing:-.03em}
+.task-finder [role=group]{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:18px 0 12px}
+.task-finder button,.task-finder a{display:flex;align-items:center;font:inherit;color:inherit;cursor:pointer}
+.task-finder button{flex-direction:column;gap:6px;border:1px solid var(--color-border);border-radius:11px;padding:12px 0;background:var(--color-bg);font-size:14px;font-weight:550}
+.task-finder button[aria-pressed=true]{color:var(--color-text-inverse);background:var(--brand);border-color:var(--brand)}
+.task-finder ul{list-style:none;padding:0;margin:0}
+.task-finder a{justify-content:space-between;font-size:16px;min-height:47px;font-weight:510}
+.task-finder li+li{border-top:1px solid var(--color-border)}
+.task-finder a svg,.task-finder a:hover{color:var(--brand)}
+.task-finder button:hover{border-color:var(--brand)}
+@media(max-width:700px){
+ .intro h1{font-size:42px}
+ .task-finder{margin-top:24px;padding:16px;border-radius:16px}
+ .task-finder h2{font-size:18px}
+ .task-finder [role=group]{gap:4px;margin:13px 0 6px}
+ .task-finder button{font-size:12px;padding:9px 0}
+ .task-finder a{font-size:15px;min-height:44px}
 }

@@ -1,22 +1,72 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 import ts from 'typescript';
 import { spawnSync } from 'node:child_process';
 import { readRegistry } from './content-registry.mjs';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
-async function load(path) {
-  const code = ts.transpile(fs.readFileSync(path, 'utf8'), { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 });
-  return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
+// Compile the local TypeScript dependency tree in Node, including the app's @/ alias.
+const cache = new Map();
+function load(filename) {
+  const resolved = path.resolve(filename);
+  if (cache.has(resolved)) return cache.get(resolved);
+  const code = ts.transpile(fs.readFileSync(resolved, 'utf8'), {
+    module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022,
+  });
+  const exports = {};
+  cache.set(resolved, exports);
+  const localRequire = id => {
+    if (id.startsWith('@/')) return load(id.slice(2) + '.ts');
+    if (id.startsWith('.')) return load(path.resolve(path.dirname(resolved), id + '.ts'));
+    return createRequire(resolved)(id);
+  };
+  vm.runInThisContext('(function(exports, require) {\n'+code+'\n})', { filename: resolved })(exports,localRequire);
+  return exports;
 }
-const transforms = await load('lib/growth-transforms.ts');
-const files = await load('lib/growth-files.ts');
+const transforms = load('lib/growth-transforms.ts');
+const files = load('lib/growth-files.ts');
 const tools = readRegistry('lib/growth-tools.ts');
 const defaults = slug => Object.fromEntries(tools.find(t => t.slug === slug).fields.map(f => [f.key, f.default]));
 const run = (slug, text, options = {}, second = '') => transforms.calculateGrowth(slug, text, { ...defaults(slug), ...options }, second);
 let checks = 0;
 function test(name, fn) { if (process.env.DEBUG_GROWTH) console.log(name); try { fn(); checks++; } catch (e) { e.message = name + ': ' + e.message; throw e; } }
-for (const tool of tools.filter(t => ['text', 'design'].includes(t.kind) && !['html-table-to-csv', 'html-link-extractor', 'subtitles-to-text', 'css-selector-tester', 'xpath-tester', 'html-heading-extractor', 'html-image-alt-checker', 'html-form-inspector'].includes(t.slug))) test(tool.slug + ' example', () => assert.equal(typeof run(tool.slug, tool.example, {}, tool.exampleB).text, 'string'));
+const { searchTerms, matchScore } = load('lib/tool-search.ts');
+for (const [query, expected] of [
+  ['об’єднати пдф','pdf-merger'],['стиснути фото','image-compressor'],
+  ['convert word to PDF','word-to-pdf'],['convert PDF to word','pdf-to-word'],
+]) {
+  test('Search for '+query, () => {
+    const terms=searchTerms(query);
+    const matches=tools.map(tool=>({tool,score:matchScore(tool,terms)}))
+      .filter(item=>item.score>=0).sort((a,b)=>a.score-b.score||a.tool.title.length-b.tool.title.length);
+    assert.equal(matches[0]?.tool.slug,expected);
+  });
+}
+// Browser APIs and dedicated workbenches have separate entry points from calculateGrowth.
+const browserTools = new Set([
+  'html-table-to-csv','html-link-extractor','subtitles-to-text','css-selector-tester','xpath-tester',
+  'html-heading-extractor','html-image-alt-checker','html-form-inspector','xml-to-csv','xml-to-html-table',
+  'html-table-to-json','rss-to-csv','opml-to-csv','canonical-url-checker','mobile-friendly-tester',
+  'xml-sitemap-validator','heading-structure-analyzer','countdown-timer',
+  'wifi-qr-generator','currency-converter','youtube-thumbnail-finder','api-response-time-tester',
+  'pdf-password-protector','pdf-unlock','gif-to-mp4','website-speed-test','domain-age-checker',
+  'ssl-certificate-checker','email-deliverability-checker','text-to-speech','meme-generator',
+  'signature-generator','html-to-pdf','youtube-thumbnail-maker','invoice-template','receipt-maker',
+]);
+for (const tool of tools) {
+  if (!['text','design'].includes(tool.kind) || tool.server || tool.api || tool.ai || browserTools.has(tool.slug)) continue;
+  const options = {};
+  for (const field of tool.fields) {
+    if (field.type==='date' && !field.default && field.key!=='asOf')
+      options[field.key]=new Date(Date.now()-28*86400000).toISOString().slice(0,10);
+  }
+  test(tool.slug+' example', () => assert.equal(typeof run(tool.slug, tool.example, options, tool.exampleB).text,'string'));
+}
+test('Preserve image proportions by height',()=>assert.match(run('image-aspect-ratio-resizer','',{axis:'Height',target:'900'}).text,/1600 × 900/));
+test('Code 39 uses a start and end symbol',()=>assert.equal(run('barcode-generator','A').text.match(/<rect x=/g).length,15));
+test('Subscriptions accept whitespace and mixed billing cycles',()=>assert.match(run('subscription-cost-tracker','A, 15, monthly\nB, 120, yearly').text,/25\.00/));
+test('Reject invalid octal permissions',()=>assert.throws(()=>run('chmod-calculator','999')));
 test('CSV quoted delimiters and multiline values', () => assert.deepEqual(transforms.parseDelimited('a,b\r\n"x,y","one\ntwo"\r\n'), [['a','b'],['x,y','one\ntwo']]));
 for (const csv of ['a,b\n"unterminated', 'a,b\n"ok"x,y']) test('CSV invalid quoting', () => assert.throws(() => run('csv-to-sql', csv)));
 test('CSV row mismatch', () => assert.throws(() => run('csv-to-sql', 'a,b\n1')));

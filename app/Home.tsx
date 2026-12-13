@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import TaskFinder from '@/component/TaskFinder';
 import {ArrowRight, ArrowUpRight, Braces, Camera, Crop, FileStack, FileText, ImageDown, LayoutGrid, LockKeyhole, QrCode, ScanText, Zap} from 'lucide-react';
 import CategoryIcon from '@/component/CategoryIcon';
 import {toolCatalog, toolCategories} from '@/lib/tool-catalog';
@@ -23,8 +23,8 @@ export default function HomePage() {
   return <div className="front-page">
     <section className="intro" aria-labelledby="home-heading">
       <div className="intro-copy">
-        <h1 id="home-heading">Everyday tools.<br/><span>One click away.</span></h1>
-        <p>Convert files, edit images, format code and more.<br/>All free, no sign-up required.</p>
+        <h1 id="home-heading">What do you<br/><span>want to do?</span></h1>
+        <p>Search by task or file type. All tools are free and work without an account.</p>
         <HomeSearch count={toolCatalog.length}/>
         <div className="try-links">Try
           <Link prefetch={false} href="/tools/word-to-pdf"><FileText size={14}/>Word to PDF</Link>
@@ -32,7 +32,7 @@ export default function HomePage() {
           <Link prefetch={false} href="/tools/password-generator"><LockKeyhole size={14}/>Password generator</Link>
         </div>
       </div>
-      <div className="keypad"><Image src="/keypad.svg" alt="" width={570} height={395} unoptimized preload/></div>
+      <TaskFinder/>
     </section>
     <section className="front-section" aria-labelledby="popular">
       <div className="section-title"><h2 id="popular"><Zap size={27} fill="#ffce51" strokeWidth={2}/>Popular tools</h2>

@@ -6322,11 +6322,11 @@ export const growthTools: GrowthTool[] = [
         "step": "1"
       }
     ],
-    "action": "Convert on server",
+    "action": "Convert to CSV",
     "extension": "csv",
     "steps": [
       "Choose the example or select your input files in the required format.",
-      "Check the options, then select Convert on server to upload and process the input.",
+      "Check the options, then select Convert to CSV to upload and process the input.",
       "Review the result and download the converted file."
     ],
     "sections": [
@@ -6359,11 +6359,11 @@ export const growthTools: GrowthTool[] = [
     },
     "example": "[{\"id\":\"001\",\"name\":\"Ada\",\"score\":95,\"active\":true},{\"id\":\"002\",\"name\":\"Grace\",\"score\":98,\"active\":false}]",
     "fields": [],
-    "action": "Convert on server",
+    "action": "Create Excel file",
     "extension": "xlsx",
     "steps": [
       "Choose the example or select your input files in the required format.",
-      "Check the options, then select Convert on server to upload and process the input.",
+      "Check the options, then select Create Excel file to upload and process the input.",
       "Review the result and download the converted file."
     ],
     "sections": [
@@ -6407,11 +6407,11 @@ export const growthTools: GrowthTool[] = [
         "step": "1"
       }
     ],
-    "action": "Convert on server",
+    "action": "Convert to JSON",
     "extension": "json",
     "steps": [
       "Choose the example or select your input files in the required format.",
-      "Check the options, then select Convert on server to upload and process the input.",
+      "Check the options, then select Convert to JSON to upload and process the input.",
       "Review the result and download the converted file."
     ],
     "sections": [
@@ -6501,11 +6501,11 @@ export const growthTools: GrowthTool[] = [
     },
     "example": "",
     "fields": [],
-    "action": "Convert on server",
+    "action": "Merge PDFs",
     "extension": "pdf",
     "steps": [
       "Choose the example or select your input files in the required format.",
-      "Check the options, then select Convert on server to upload and process the input.",
+      "Check the options, then select Merge PDFs to upload and process the input.",
       "Review the result and download the converted file."
     ],
     "sections": [
@@ -6546,11 +6546,11 @@ export const growthTools: GrowthTool[] = [
         "type": "text"
       }
     ],
-    "action": "Convert on server",
+    "action": "Extract pages",
     "extension": "pdf",
     "steps": [
       "Choose the example or select your input files in the required format.",
-      "Check the options, then select Convert on server to upload and process the input.",
+      "Check the options, then select Extract pages to upload and process the input.",
       "Review the result and download the converted file."
     ],
     "sections": [
@@ -6605,11 +6605,11 @@ export const growthTools: GrowthTool[] = [
         ]
       }
     ],
-    "action": "Convert on server",
+    "action": "Rotate PDF",
     "extension": "pdf",
     "steps": [
       "Choose the example or select your input files in the required format.",
-      "Check the options, then select Convert on server to upload and process the input.",
+      "Check the options, then select Rotate PDF to upload and process the input.",
       "Review the result and download the converted file."
     ],
     "sections": [
@@ -6808,11 +6808,11 @@ export const growthTools: GrowthTool[] = [
         "step": "1"
       }
     ],
-    "action": "Convert on server",
+    "action": "Add watermark",
     "extension": "pdf",
     "steps": [
       "Choose the example or select your input files in the required format.",
-      "Check the options, then select Convert on server to upload and process the input.",
+      "Check the options, then select Add watermark to upload and process the input.",
       "Review the result and download the converted file."
     ],
     "sections": [
@@ -6865,11 +6865,11 @@ export const growthTools: GrowthTool[] = [
         "step": "1"
       }
     ],
-    "action": "Convert on server",
+    "action": "Add page numbers",
     "extension": "pdf",
     "steps": [
       "Choose the example or select your input files in the required format.",
-      "Check the options, then select Convert on server to upload and process the input.",
+      "Check the options, then select Add page numbers to upload and process the input.",
       "Review the result and download the converted file."
     ],
     "sections": [
@@ -6913,11 +6913,11 @@ export const growthTools: GrowthTool[] = [
         "step": "1"
       }
     ],
-    "action": "Convert on server",
+    "action": "Convert to AVIF",
     "extension": "avif",
     "steps": [
       "Choose the example or select your input files in the required format.",
-      "Check the options, then select Convert on server to upload and process the input.",
+      "Check the options, then select Convert to AVIF to upload and process the input.",
       "Review the result and download the converted file."
     ],
     "sections": [
@@ -7315,11 +7315,11 @@ export const growthTools: GrowthTool[] = [
     },
     "fields": [],
     "example": "",
-    "action": "Convert on server",
+    "action": "Extract text",
     "extension": "txt",
     "steps": [
       "Load the working example or provide your own input.",
-      "Review the format options, then select Convert on server to process the input.",
+      "Review the format options, then select Extract text to process the input.",
       "Check the result and download the output file."
     ],
     "sections": [
@@ -7999,11 +7999,11 @@ export const growthTools: GrowthTool[] = [
     },
     "fields": [],
     "example": "",
-    "action": "Convert on server",
+    "action": "Create ZIP",
     "extension": "zip",
     "steps": [
       "Load the working example or provide your own input.",
-      "Review the format options, then select Convert on server to process the input.",
+      "Review the format options, then select Create ZIP to process the input.",
       "Check the result and download the output file."
     ],
     "sections": [
@@ -8044,11 +8044,11 @@ export const growthTools: GrowthTool[] = [
       }
     ],
     "example": "",
-    "action": "Convert on server",
+    "action": "Extract files",
     "extension": "json",
     "steps": [
       "Load the working example or provide your own input.",
-      "Review the format options, then select Convert on server to process the input.",
+      "Review the format options, then select Extract files to process the input.",
       "Check the result and download the output file."
     ],
     "sections": [
@@ -10486,7 +10486,7 @@ export const growthTools: GrowthTool[] = [
     "description": "Reduce scanned PDF size with JPEG downsampling. Choose resolution and quality; keep the original when it is already smaller.",
     "kind": "graphic",
     "example": "",
-    "action": "Convert on server",
+    "action": "Compress PDF",
     "extension": "pdf",
     "fields": [
       {
@@ -10528,7 +10528,7 @@ export const growthTools: GrowthTool[] = [
     "steps": [
       "Choose your file or load the example.",
       "Review the settings and the format notes before continuing.",
-      "Select Convert on server and download the result."
+      "Select Compress PDF and download the result."
     ],
     "sections": [
       {
@@ -10562,7 +10562,7 @@ export const growthTools: GrowthTool[] = [
     "description": "Split a PDF into separate files by page count and download them together in a ZIP. Original page content is copied without rasterizing.",
     "kind": "graphic",
     "example": "",
-    "action": "Convert on server",
+    "action": "Split PDF",
     "extension": "zip",
     "fields": [
       {
@@ -10578,7 +10578,7 @@ export const growthTools: GrowthTool[] = [
     "steps": [
       "Choose your file or load the example.",
       "Review the settings and the format notes before continuing.",
-      "Select Convert on server and download the result."
+      "Select Split PDF and download the result."
     ],
     "sections": [
       {
@@ -10611,7 +10611,7 @@ export const growthTools: GrowthTool[] = [
     "description": "Remove unwanted pages from a PDF using page numbers or ranges. Download one PDF containing the remaining pages in their original order.",
     "kind": "graphic",
     "example": "",
-    "action": "Convert on server",
+    "action": "Remove pages",
     "extension": "pdf",
     "fields": [
       {
@@ -10624,7 +10624,7 @@ export const growthTools: GrowthTool[] = [
     "steps": [
       "Choose your file or load the example.",
       "Review the settings and the format notes before continuing.",
-      "Select Convert on server and download the result."
+      "Select Remove pages and download the result."
     ],
     "sections": [
       {
@@ -10657,13 +10657,13 @@ export const growthTools: GrowthTool[] = [
     "description": "Turn selectable PDF text into an editable Word DOCX file. Exports text and page breaks; complex layouts and scanned images are not recreated.",
     "kind": "graphic",
     "example": "",
-    "action": "Convert on server",
+    "action": "Convert to Word",
     "extension": "docx",
     "fields": [],
     "steps": [
       "Choose your file or load the example.",
       "Review the settings and the format notes before continuing.",
-      "Select Convert on server and download the result."
+      "Select Convert to Word and download the result."
     ],
     "sections": [
       {

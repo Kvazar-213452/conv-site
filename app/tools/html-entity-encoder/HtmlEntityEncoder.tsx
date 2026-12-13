@@ -129,7 +129,7 @@ export default function HtmlEntityEncoder() {
               aria-label={isEncode ? "Plain text" : "Encoded HTML"}
               placeholder={isEncode ? "Paste text to encode…" : "Paste HTML-encoded text…"}
               value={input}
-              onChange={(e) => { setInput(e.target.value); setError(""); }}
+              onChange={(e) => { setInput(e.target.value); setOutput(""); setError(""); }}
               spellCheck={false} autoCorrect="off" autoCapitalize="off"
             />
           </div>

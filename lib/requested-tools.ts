@@ -11,7 +11,7 @@ const entries: Entry[] = [
  ['rent-vs-buy-calculator','numbers','Compare estimated renting and homeownership costs over a chosen period using your own assumptions.','Compare rent of 1600/month with a 280000 home for 7 years'],
  ['salary-after-tax-calculator','numbers','Estimate take-home salary from gross pay using a country selection and an explicitly simplified tax model.','Gross annual salary: 60000; country: US'],
  ['currency-exchange-fee-calculator','numbers','Compare the amount received after a provider exchange-rate markup and fixed or percentage fees.','Send 500 USD; rate 0.92; percentage fee 2%'],
- ['subscription-cost-tracker','numbers','Total recurring subscriptions by month and year, including weekly, quarterly and annual billing.','Streaming 15 monthly; cloud storage 120 annually'],
+ ['subscription-cost-tracker','numbers','Total recurring subscriptions by month and year, including weekly, quarterly and annual billing.','Streaming, 15, monthly\nCloud storage, 120, yearly'],
  ['electricity-usage-calculator','numbers','Estimate device electricity use and cost from watts, daily runtime, billing period and tariff.','Device 100 W; 6 hours/day; 30 days; rate 0.25/kWh'],
  ['down-payment-savings-calculator','numbers','Calculate the monthly savings needed to reach a home down-payment goal by a target date.','Target 50000; saved 8000; 4 years'],
  ['water-intake-calculator','numbers','Estimate a daily fluid starting point from body weight and activity; not medical advice.','Weight: 70 kg; activity: moderate'],
@@ -34,7 +34,7 @@ const entries: Entry[] = [
  ['plagiarism-similarity-checker','text','Compare two supplied texts with cosine similarity over word-frequency vectors; this is not a plagiarism detector.','The quick brown fox jumps over the lazy dog.\n---\nA quick fox jumps over a sleepy dog.'],
  ['json-path-tester','code','Test JSONPath expressions against JSON data and inspect matched values.','{"items":[{"name":"Ada"},{"name":"Linus"}]}\n---\n$.items[*].name'],
  ['jwt-expiry-checker','security','Decode JWT claims locally and show the exp time and time remaining without verifying the signature.','eyJhbGciOiJub25lIn0.eyJleHAiOjQxMDI0NDQ4MDB9.x'],
- ['chmod-calculator','code','Convert Linux file permissions between symbolic rwx bits and octal notation.','755 ↔ rwxr-xr-x'],
+ ['chmod-calculator','code','Convert Linux file permissions between symbolic rwx bits and octal notation.','755'],
  ['docker-compose-validator','code','Parse and structurally check a Docker Compose YAML document with actionable syntax feedback.','services:\n  web:\n    image: nginx'],
  ['api-response-time-tester','web','Measure a URL response in your browser and display elapsed time, status and CORS/network limitations.','https://example.com/api'],
  ['gitignore-generator','code','Generate a .gitignore starter from selected languages, tools and operating systems.','Node.js, macOS, Visual Studio Code'],
@@ -160,7 +160,7 @@ const fieldPresets: Record<string, GrowthField[]> = {
  'macro-nutrient-calculator':[numberField('calories','Daily calorie target','2200',1,100000),selectField('goal','Goal','Maintain',['Lose weight','Maintain','Gain muscle'])],
  'one-rep-max-calculator':[numberField('weight','Lifted weight (kg or lb)','80',0.1),numberField('reps','Repetitions','8',1,30)],
  'body-fat-percentage-calculator':[selectField('sex','Navy formula','Male',['Male','Female']),numberField('height','Height (cm)','175',1),numberField('waist','Waist circumference (cm)','85',1),numberField('neck','Neck circumference (cm)','38',1),numberField('hip','Hip circumference (cm; female formula)','100',1)],
- 'pregnancy-due-date-calculator':[dateField('lmp','First day of last menstrual period','2026-01-01'),numberField('cycle','Typical cycle length (days)','28',20,45)],
+ 'pregnancy-due-date-calculator':[dateField('lmp','First day of last menstrual period'),numberField('cycle','Typical cycle length (days)','28',20,45)],
  'blood-alcohol-calculator':[numberField('weight','Body weight (kg)','70',20,500),numberField('drinks','Standard drinks consumed','2',0,100),numberField('hours','Hours since drinking began','2',0,48),selectField('sex','Widmark estimate profile','Male',['Male','Female'])],
  'meeting-cost-calculator':[numberField('people','Attendees','6',1,10000),numberField('rate','Average loaded hourly rate','45'),numberField('minutes','Meeting duration (minutes)','45',1,1440)],
  'concrete-steps-calculator':[numberField('count','Number of steps','8',1,1000),numberField('width','Step width (m)','1',0.01),numberField('rise','Step rise (cm)','18',0.1),numberField('run','Step run (cm)','28',0.1),numberField('thickness','Concrete thickness (cm)','10',0.1)],
@@ -185,7 +185,8 @@ const fieldPresets: Record<string, GrowthField[]> = {
  'countdown-timer':[dateField('date','Event date','2026-12-31'),textField('time','Event time (24-hour)','12:00'),textField('event','Event name','New Year')],
  'time-zone-meeting-planner':[textField('sourceZone','Source IANA time zone (e.g. Europe/London)')],
  'api-response-time-tester':[textField('url','HTTPS URL to measure')],
- 'subscription-cost-tracker':[textField('format','Input format: name,amount,frequency','')],
+ 'subscription-cost-tracker':[],
+ 'image-aspect-ratio-resizer':[numberField('width','Original width (px)','1920',1),numberField('height','Original height (px)','1080',1),selectField('axis','Set new dimension','Width',['Width','Height']),numberField('target','New size (px)','800',1)],
  'citation-formatter':[selectField('style','Citation style','APA 7',['APA 7','MLA 9','Chicago Author-Date'])],
  'featured-snippet-formatter':[selectField('format','Output format','paragraph',['paragraph','list','table'])],
  'local-business-schema-generator':[textField('name','Business name'),textField('url','Website URL','https://example.com'),textField('phone','Business phone'),textField('street','Street address'),textField('city','City'),textField('postal','Postal code'),textField('country','Country code')],
@@ -200,8 +201,8 @@ const fieldPresets: Record<string, GrowthField[]> = {
  'investment-calculator':[numberField('initial','Initial investment','10000',0),numberField('monthly','Monthly contribution','300',0),numberField('rate','Annual return (%)','7',-99,1000),numberField('years','Investment period (years)','20',0.1,100),selectField('compounding','Compounding','Monthly',['Monthly','Quarterly','Annually'])],
  'debt-payoff-calculator':[numberField('balance','Current balance','8500',0.01),numberField('apr','Annual percentage rate (%)','19.9',0,1000),numberField('payment','Monthly payment','350',0.01)],
  'inflation-calculator':[numberField('amount','Starting amount','1000',0),numberField('inflation','Average annual inflation (%)','3',-99,1000),numberField('years','Number of years','10',0,1000)],
- 'ovulation-calculator':[dateField('period','First day of last period','2026-01-01'),numberField('cycle','Average cycle length (days)','28',21,45)],
- 'pregnancy-week-calculator':[dateField('period','First day of last menstrual period','2026-01-01')],
+ 'ovulation-calculator':[dateField('period','First day of last period'),numberField('cycle','Average cycle length (days)','28',21,45)],
+ 'pregnancy-week-calculator':[dateField('period','First day of last menstrual period')],
  'ideal-weight-calculator':[numberField('height','Height (cm)','170',100,250),selectField('sex','Reference formula','Female',['Female','Male'])],
  'blood-pressure-chart':[numberField('systolic','Systolic pressure (mmHg)','120',50,300),numberField('diastolic','Diastolic pressure (mmHg)','80',30,200)],
  'page-size-checker':[numberField('html','HTML transfer size (KB)','40',0),numberField('css','CSS total size (KB)','80',0),numberField('javascript','JavaScript total size (KB)','300',0),numberField('images','Image total size (KB)','900',0),numberField('other','Other resources (KB)','50',0)],
@@ -214,7 +215,7 @@ const fieldPresets: Record<string, GrowthField[]> = {
  'youtube-thumbnail-maker':[],
  'jpg-to-pdf':[],
  'image-upscaler':[selectField('scale','Upscale factor','2',['2','3','4']),selectField('format','Output format','image/png',['image/png','image/jpeg','image/webp'])],
- 'pdf-unlock':[textField('password','Known PDF password')],
+ 'pdf-unlock':[],
  'word-to-pdf':[numberField('fontSize','PDF text size (points)','11',8,24)],
  'pdf-to-excel':[numberField('sheet','PDF page limit','20',1,50)],
  'gif-to-mp4':[],
@@ -240,14 +241,37 @@ const make = ([slug, category, description, example = 'Enter the text or values 
     'png-to-svg': { input: 'files', accept: '.png' },
     'ppt-to-pdf': { input: 'files', accept: '.pptx' },
   };
-  const lc = title.toLowerCase();
   const isServer = !!server[slug];
-  const privacy = isServer
-    ? 'Files are processed on our server and deleted immediately after conversion. Nothing is stored or shared.'
-    : 'All processing happens in your browser. Your data never leaves your device.';
+  const external=['domain-age-checker','website-speed-test','email-deliverability-checker','api-response-time-tester','ssl-certificate-checker'].includes(slug);
+  const privacy = slug==='image-background-remover'?'Removing the background sends your image to Leonardo.Ai after you give consent. Use a photo you have permission to share.':isServer ? 'Files are sent to the conversion server when you start the conversion.'
+    : ai ? 'Your text is sent to DeepSeek when you submit it. Leave out confidential information.'
+    : external ? 'Running this lookup sends a network request. Only enter public addresses.'
+    : 'This tool processes input in your browser.';
+  const fieldsOnly = fields.length>0 && ((category==='numbers'&&!['tip-split-calculator','time-zone-meeting-planner','phone-number-formatter','iban-validator'].includes(slug))||['image-aspect-ratio-resizer','page-size-checker','page-speed-score-estimator','crawl-budget-calculator','seo-roi-calculator','age-in-days-calculator','moving-checklist-generator','fake-data-generator','google-analytics-utm-decoder','pomodoro-timer','countdown-timer'].includes(slug));
+  const action = slug==='pdf-unlock'?'Unlock PDF':slug==='subscription-cost-tracker'?'Total subscriptions':slug==='barcode-generator'?'Create barcode':slug==='chmod-calculator'?'Convert permissions':slug==='image-aspect-ratio-resizer'?'Calculate dimensions':slug.endsWith('-calculator')?'Calculate':`Run ${title}`;
+  const inputLabel = slug==='subscription-cost-tracker'?'One subscription per line (name, amount, frequency)':slug==='chmod-calculator'?'Permissions (755 or rwxr-xr-x)':slug==='barcode-generator'?'Code 39 text':slug==='regex-generator'?'Sample text to test':'Your input';
+  const guides:Record<string,string[]> = {
+    'subscription-cost-tracker':['Use one line per subscription, with commas between the name, price and frequency.','Choose weekly, monthly, quarterly or yearly for each row. Use the same currency throughout.','Select Total subscriptions to compare monthly and annual costs.'],
+    'pdf-unlock':['Choose the encrypted PDF from your device.','Enter its current opening password.','Select Unlock PDF to download an unencrypted copy. Keep the original file safe.'],
+    'pdf-password-protector':['Choose a PDF under 50 MiB.','Set an opening password of at least eight characters. Keep a safe copy of it.','Select Add AES-256 password and check the downloaded PDF.'],
+    'image-aspect-ratio-resizer':['Enter the original pixel width and height.','Select which dimension to change and enter its new size in pixels.','Calculate the dimensions, then use Image Resizer to apply them to a photo.'],
+    'barcode-generator':['Enter up to 60 characters. Use letters, digits or Code 39 punctuation.','Select Create barcode to preview the bars.','Download the SVG and test a printed copy with your scanner.'],
+    'chmod-calculator':['Enter three octal digits from 0 to 7, or nine permission characters.','Try 755 or rwxr-xr-x to see the same permissions in both formats.','Select Convert permissions to check the owner, group and other permissions.'],
+    'json-path-tester':['Paste the JSON document first.','Add a line with three hyphens, then enter a path such as $.items[*].name on the next line.','Run the test to inspect the matching values.'],
+    'tip-split-calculator':['Enter the bill, tip rate and number of people.','Clear the optional subtotals for equal shares. For different shares, enter a name and subtotal per line.','Calculate and compare the total with your receipt.'],
+    'image-background-remover':['Select a PNG, JPEG or WebP image.','Review the upload notice and consent to processing by Leonardo.Ai.','Start the removal and save the transparent PNG.'],
+    'text-to-speech':['Paste a passage to read aloud.','Choose an available voice and a comfortable speed.','Select Read aloud to listen to the passage.'],
+  };
+  const steps = guides[slug] ?? (isServer ? ['Choose a '+server[slug].accept+' file from your device.', 'Check the options and select '+action+'.', 'Download the converted file and check it before deleting the original.']
+    : isImage||['photo-collage-maker','image-upscaler','gif-to-mp4'].includes(slug)?['Select a source file from your device.','Review the file type and size shown in the upload area.','Start processing and check the result before saving it.']
+    : [fieldsOnly?'Enter your own values in the labeled fields.':ai?'Enter your text and instructions. Leave out personal data.':'Replace the example with your own input.',
+       fields.length?'Check '+fields.slice(0,3).map(f=>f.label).join(', ')+'.':'Keep the same line breaks and separators as the example.',
+       'Select '+action+' to see the result.']);
   const catLabel: Record<string, string> = { files: 'file tool', numbers: 'calculator', data: 'data tool', code: 'developer tool', text: 'text tool', encoding: 'encoding tool', security: 'security tool', web: 'SEO tool', live: 'lookup tool', ai: 'AI writing tool', css: 'design tool' };
   const kind = catLabel[category] ?? 'tool';
-  return { slug, title, description, kind: isImage || slug === 'image-upscaler' || slug === 'photo-collage-maker' ? 'image' : 'text', example: slug==='tip-split-calculator'?'Individual meal subtotals are entered in the second box.':example, ...(slug==='tip-split-calculator'?{exampleB:'Alex,30\nSam,45\nJordan,25',secondInputLabel:'Optional meal subtotal per person (name, amount)'}:{}), ...(server[slug]?{server:server[slug]}:{}), ...(ai?{ai:true,aiPrompt:ai.prompt,aiPlaceholder:ai.placeholder}:{ }), action: `Run ${title}`, extension: ['pdf-password-protector','jpg-to-pdf','word-to-pdf','ppt-to-pdf'].includes(slug)?'pdf':slug==='png-to-svg'||slug==='barcode-generator'||slug==='business-card-maker'?'svg':slug.includes('sitemap')?'xml':slug.includes('generator')?'txt':'txt', inputLabel: slug==='regex-generator'?'Sample text to test':description.split(/[.;]/)[0], fields, steps: [`Open the free ${lc} above — no sign-up needed.`, fields.length ? `Fill in the required fields: ${fields.slice(0, 3).map(f => f.label.toLowerCase()).join(', ')}.` : `Paste or enter your input in the text area.`, `Click "Run ${title}" to get your result instantly.`, 'Copy the output, download it, or adjust your input and run again.'], sections: [{ heading: `What is ${title}?`, body: `${title} is a free online ${kind} that lets you ${description.toLowerCase().replace(/\.$/, '')}. It works directly in your browser with no installation, no account and no file-size surprises. Whether you are a student, freelancer or professional, this ${kind} saves you time on a task you would otherwise need desktop software for.` }, { heading: `How to use ${title} step by step`, body: `Using this ${kind} takes seconds. ${fields.length ? `Enter values for ${fields.slice(0, 3).map(f => f.label.toLowerCase()).join(', ')} in the fields provided.` : 'Paste or type your input in the text area.'} Click the Run button and your result appears immediately. You can copy it to the clipboard, download it as a file, or tweak your input and run again. No waiting, no watermarks, no limits on how many times you use it.` }, { heading: 'Is this tool really free?', body: `Yes — ${title} is 100% free with no hidden fees, no premium tier and no credit card required. We keep it free because converterdevtools is supported by lightweight, non-intrusive ads. You get unlimited use of every tool on the site.` }, { heading: `Privacy and security`, body: `Your privacy matters. ${privacy} We do not track what you convert, calculate or generate. There are no analytics on your input data and no third-party processors involved.` }], faq: { question: `Is ${title} free and safe to use?`, answer: `Yes. ${title} is completely free, requires no sign-up, and ${isServer ? 'deletes uploaded files immediately after processing' : 'processes everything in your browser so your data never leaves your device'}. There are no usage limits.` }, related: [], modified: '2026-11-08' };
+  return { slug, title, description, kind: fieldsOnly ? 'design' : isImage || slug === 'image-upscaler' || slug === 'photo-collage-maker' ? 'image' : 'text', example: fieldsOnly?'':slug==='tip-split-calculator'?'Individual meal subtotals are entered in the second box.':example, ...(slug==='tip-split-calculator'?{exampleB:'Alex,30\nSam,45\nJordan,25',secondInputLabel:'Optional meal subtotal per person (name, amount)'}:{}), ...(server[slug]?{server:server[slug]}:{}), ...(ai?{ai:true,aiPrompt:ai.prompt,aiPlaceholder:ai.placeholder}:{ }), action, extension: ['pdf-password-protector','jpg-to-pdf','word-to-pdf','ppt-to-pdf'].includes(slug)?'pdf':slug==='png-to-svg'||slug==='barcode-generator'||slug==='business-card-maker'?'svg':slug.includes('sitemap')?'xml':slug.includes('generator')?'txt':'txt', inputLabel, fields, steps,
+    sections: [{heading: `What does ${title} do?`,body:description},{heading:'Working with your input',body:steps.join(' ')},{heading:'Where your data goes',body:privacy}],
+    faq:{question:`Do I need an account to use ${title}?`,answer:`No. You can use this ${kind} for free without an account. ${privacy}`}, related: [], modified: '2026-11-08' };
 };
 const aiPrompts: Record<string,{prompt:string;placeholder:string}> = {
  'paraphrasing-tool':{prompt:'Paraphrase the user-provided text in the requested style while preserving meaning, attribution, and factual claims. Do not help conceal plagiarism or remove required citations.',placeholder:'Paste text and describe the requested style…'},

@@ -338,7 +338,7 @@ export default function JsonFormatter() {
               aria-label={inputLabel}
               placeholder={inputPlaceholder}
               value={input}
-              onChange={(e) => { setInput(e.target.value); setError(""); setFileName(""); }}
+              onChange={(e) => { setInput(e.target.value); setOutput(""); setError(""); setFileName(""); }}
               spellCheck={false} autoCorrect="off" autoCapitalize="off"
             />
           </div>

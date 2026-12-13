@@ -64,7 +64,7 @@ export default function FileInput({
   }
 
   if (hiddenInput) {
-    return <input
+    return <input aria-label={label}
       ref={inputRef}
       id={id}
       className="file-input-native file-input-native--hidden"
@@ -85,6 +85,7 @@ export default function FileInput({
       onDragEnter={event => { event.preventDefault(); if (!disabled) setDragging(true); }}
       onDragOver={event => { event.preventDefault(); if (!disabled) event.dataTransfer.dropEffect = 'copy'; }}
       onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false); }}
+      onClick={event=>{if(!disabled && !(event.target as Element).closest('button,input'))document.getElementById(id)?.click()}}
       onDrop={handleDrop}
     >
       <input
@@ -105,7 +106,7 @@ export default function FileInput({
         <span>or browse from your device</span>
       </div>
       <button className="file-input-browse" type="button" disabled={disabled} onClick={() => document.getElementById(id)?.click()}>
-        Browse files
+        {files.length ? multiple ? "Add files" : "Replace file" : "Browse files"}
       </button>
       <span className="file-input-types" id={hintId}>{visualHint}</span>
     </div>

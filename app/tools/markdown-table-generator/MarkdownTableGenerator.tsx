@@ -111,7 +111,7 @@ export default function MarkdownTableGenerator() {
                 {data.headers.map((h, ci) => (
                   <th key={ci} style={{ padding: "6px 4px", borderBottom: "2px solid var(--color-border)" }}>
                     <input
-                      value={h}
+                      aria-label={"Column "+(ci+1)+" heading"} value={h}
                       onChange={(e) => setHeader(ci, e.target.value)}
                       style={{ width: "100%", padding: "6px 8px", fontSize: 13, fontFamily: "'Geist Mono', monospace", fontWeight: 600, background: "var(--color-accent-soft)", border: "1px solid var(--color-border-bright)", borderRadius: 6, color: "var(--color-text)", textAlign: "center" }}
                     />
@@ -145,7 +145,7 @@ export default function MarkdownTableGenerator() {
                   {row.map((cell, ci) => (
                     <td key={ci} style={{ padding: "4px" }}>
                       <input
-                        value={cell}
+                        aria-label={"Row "+(ri+1)+", column "+(ci+1)} value={cell}
                         onChange={(e) => setCell(ri, ci, e.target.value)}
                         placeholder="…"
                         style={{ width: "100%", padding: "6px 8px", fontSize: 13, fontFamily: "'Geist Mono', monospace", background: "transparent", border: "1px solid var(--color-border)", borderRadius: 6, color: "var(--color-text)" }}

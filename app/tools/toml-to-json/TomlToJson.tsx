@@ -156,7 +156,7 @@ export default function TomlToJson() {
               aria-label={isToml2Json ? "TOML Input" : "JSON Input"}
               placeholder={isToml2Json ? "key = \"value\"\n\n[section]\n…" : '{ "key": "value" }'}
               value={input}
-              onChange={(e) => { setInput(e.target.value); setError(""); }}
+              onChange={(e) => { setInput(e.target.value); setOutput(""); setError(""); }}
               spellCheck={false} autoCorrect="off" autoCapitalize="off"
             />
           </div>

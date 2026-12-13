@@ -76,13 +76,13 @@ export default function AspectRatioCalculator() {
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-end" }}>
             <div style={{ flex: "1 1 150px" }}>
               <label style={{ display: "block", fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-text-muted)", marginBottom: 6 }}>Width</label>
-              <input type="number" value={width} onChange={(e) => { setWidth(e.target.value); setResult(null); }} min="1"
+              <input type="number" aria-label="Width" value={width} onChange={(e) => { setWidth(e.target.value); setResult(null); }} min="1"
                 style={{ width: "100%", padding: "10px 14px", fontSize: 16, fontFamily: "'Geist Mono', monospace", background: "var(--color-accent-soft)", border: "1px solid var(--color-border-bright)", borderRadius: 8, color: "var(--color-text)", boxSizing: "border-box" }} />
             </div>
             <span style={{ fontSize: 24, color: "var(--color-text-muted)", paddingBottom: 8 }}>×</span>
             <div style={{ flex: "1 1 150px" }}>
               <label style={{ display: "block", fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-text-muted)", marginBottom: 6 }}>Height</label>
-              <input type="number" value={height} onChange={(e) => { setHeight(e.target.value); setResult(null); }} min="1"
+              <input type="number" aria-label="Height" value={height} onChange={(e) => { setHeight(e.target.value); setResult(null); }} min="1"
                 style={{ width: "100%", padding: "10px 14px", fontSize: 16, fontFamily: "'Geist Mono', monospace", background: "var(--color-accent-soft)", border: "1px solid var(--color-border-bright)", borderRadius: 8, color: "var(--color-text)", boxSizing: "border-box" }} />
             </div>
           </div>
@@ -122,7 +122,7 @@ export default function AspectRatioCalculator() {
                 <div>
                   <label style={{ display: "block", fontSize: 11, color: "var(--color-text-muted)", marginBottom: 4 }}>New width:</label>
                   <div style={{ display: "flex", gap: 6 }}>
-                    <input type="number" value={scaleW} onChange={(e) => setScaleW(e.target.value)} min="1" placeholder="e.g. 1280"
+                    <input type="number" aria-label="New width" value={scaleW} onChange={(e) => setScaleW(e.target.value)} min="1" placeholder="e.g. 1280"
                       style={{ width: 120, padding: "8px 10px", fontSize: 13, fontFamily: "'Geist Mono', monospace", background: "var(--color-accent-soft)", border: "1px solid var(--color-border-bright)", borderRadius: 6, color: "var(--color-text)" }} />
                     <button className="btn-ghost" onClick={scaleByWidth}>Scale</button>
                   </div>
@@ -130,7 +130,7 @@ export default function AspectRatioCalculator() {
                 <div>
                   <label style={{ display: "block", fontSize: 11, color: "var(--color-text-muted)", marginBottom: 4 }}>New height:</label>
                   <div style={{ display: "flex", gap: 6 }}>
-                    <input type="number" value={scaleH} onChange={(e) => setScaleH(e.target.value)} min="1" placeholder="e.g. 720"
+                    <input type="number" aria-label="New height" value={scaleH} onChange={(e) => setScaleH(e.target.value)} min="1" placeholder="e.g. 720"
                       style={{ width: 120, padding: "8px 10px", fontSize: 13, fontFamily: "'Geist Mono', monospace", background: "var(--color-accent-soft)", border: "1px solid var(--color-border-bright)", borderRadius: 6, color: "var(--color-text)" }} />
                     <button className="btn-ghost" onClick={scaleByHeight}>Scale</button>
                   </div>

@@ -15,7 +15,7 @@ for (const file of files) {
 }
 const bytes = [...unique.values()].reduce((n, value) => n + value, 0);
 assert.ok(bytes < 240 * 1024 * 1024, `Function dependencies exceed the deployment budget: ${(bytes / 1048576).toFixed(2)} MiB`);
-for (const asset of ['server/conversion-worker.mjs', 'server/conversions.mjs', 'server/extended-conversions.mjs', 'server/protocol-conversions.mjs', 'server/popular-conversions.mjs', 'server/assets/example.heic', 'public/fonts/NotoSans-Regular.ttf', 'node_modules/tesseract.js/src/worker-script/node/index.js', 'node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm', 'node_modules/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz']) {
+for (const asset of ['server/conversion-worker.mjs', 'server/conversions.mjs', 'server/extended-conversions.mjs', 'server/protocol-conversions.mjs', 'server/popular-conversions.mjs', 'server/file-conversions.mjs', 'server/file-conversions-more.mjs', 'lib/file-conversion-slugs.mjs', 'server/assets/example.heic', 'public/fonts/NotoSans-Regular.ttf', 'node_modules/tesseract.js/src/worker-script/node/index.js', 'node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm', 'node_modules/@tesseract.js-data/eng/4.0.0/eng.traineddata.gz']) {
   assert.ok(files.includes(path.resolve(asset)), 'Missing runtime asset: ' + asset);
 }
 const tools = readRegistry('lib/growth-tools.ts');

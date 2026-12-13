@@ -97,7 +97,7 @@ export default function SlugGenerator() {
               aria-label="Text Input"
               placeholder="Enter any text, title, or phrase…"
               value={input}
-              onChange={(e) => { setInput(e.target.value); setError(""); setOutput(""); }}
+              onChange={(e) => { setInput(e.target.value); setOutput(""); setError(""); setOutput(""); }}
               spellCheck={false}
               autoCorrect="off"
               autoCapitalize="off"

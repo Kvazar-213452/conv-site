@@ -31,7 +31,7 @@ try {
   }
   fs.writeFileSync(path.join(directory, 'runtime-check.mjs'), child);
   directoryPermissions(directory, 0o555);
-  for (const slug of ['json-to-xlsx', 'pdf-to-image', 'heic-to-jpg', 'image-to-text', 'text-to-pdf']) {
+  for (const slug of ['json-to-xlsx', 'pdf-to-image', 'heic-to-jpg', 'image-to-text', 'text-to-pdf', 'odt-to-docx', 'epub-to-text', 'rtf-to-text', 'pdf-extract-attachments']) {
     const tool = registry.find(t => t.slug === slug);
     const fixture = tool.server.input === 'files' ? await example(slug) : null;
     const job = { action: 'convert', slug, text: tool.example, values: Object.fromEntries(tool.fields.map(f => [f.key, f.default])), files: fixture ? [{ name: fixture.name, bytes: Buffer.from(fixture.bytes).toString('base64') }] : [] };

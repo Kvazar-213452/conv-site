@@ -1,0 +1,77 @@
+:root main:has(>.tool-nav){padding-block-start:18px;max-width:1160px}
+:root main:has(>.tool-nav)>.hero{margin:0 auto 24px;text-align:left;max-width:none;display:flex;flex-direction:column}
+:root main:has(>.tool-nav)>.hero h1{font-size:clamp(29px,3vw,42px);margin:0 0 8px;max-width:none;text-wrap:pretty}
+:root main:has(>.tool-nav)>.hero p{margin:0;max-width:850px;line-height:1.45;font-size:16px}
+:root main:has(>.tool-nav)>.hero .hero-eyebrow{margin:0 0 6px;font-size:13px}
+main .tool-nav{gap:16px;margin-bottom:16px}
+main .tool-nav a{margin-right:auto}
+.tool-nav .help-trigger,.desk-head button,.desk-meta button,.help-back{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--brand);font-weight:550;font-size:14px;cursor:pointer;background:none;border:0;min-height:40px;padding:0}
+.tool-nav .help-trigger:hover,.desk-head button:hover,.desk-meta button:hover{text-decoration:underline}
+.tool-nav ol,.desk-empty ol{margin:16px 0;padding-left:22px;line-height:1.6;font-size:15px}
+.tool-nav li,.desk-empty li{padding-left:5px;margin-bottom:12px;overflow-wrap:anywhere}
+.tool-nav li::marker,.desk-empty li::marker{font-weight:700;color:var(--brand)}
+.help-back{width:100%;border-radius:10px;background:var(--brand);color:var(--color-text-inverse)}
+main:has(>.tool-nav) .converter,main:has(>.tool-nav) .actions{animation:none}
+main:has(>.tool-nav) .tool-step-heading{margin:16px 0 10px}
+main:has(>.tool-nav) .actions{margin:16px 0 4px;gap:10px}
+main:has(>.tool-nav) :is(.panel textarea:not(.md-editor-textarea),.output-pre){min-height:175px;height:clamp(195px,28vh,360px);resize:vertical}
+main:has(>.tool-nav) .seo-content .output-pre{min-height:0;height:auto}
+main:has(>.tool-nav) .file-input-dropzone{cursor:pointer}
+main:has(>.tool-nav)>.server-editor[aria-label]{max-width:none;padding:clamp(16px,2.4vw,28px)}
+.server-editor .file-input-label{position:absolute;clip-path:inset(100%)}
+.server-editor .upload-privacy,.file-progress{color:var(--color-text-muted);font-size:14px;margin:14px 0 0;line-height:1.5}
+.server-editor .tool-result{border-top:1px solid var(--color-border);margin-top:24px;padding-top:16px;overflow-wrap:anywhere}
+.server-editor .tool-result .actions,.server-editor>.actions{justify-content:flex-start}
+.server-editor .file-input-types{font-size:14px}
+main:has(>.tool-nav)>.work-desk[aria-label]{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid var(--color-border-bright);border-radius:19px;background:var(--color-surface);box-shadow:0 4px 10px #14172e08}
+.work-input,.work-output,.password-fields{min-width:0;padding:clamp(18px,2.2vw,30px);overflow-wrap:anywhere}
+.work-output{background:var(--wash);border-left:1px solid var(--color-border);border-radius:0 19px 19px 0}
+.desk-head,.desk-meta,.desk-head h2{display:flex;align-items:center;gap:8px}
+.desk-head,.desk-meta{justify-content:space-between}
+.desk-head{margin-bottom:14px;flex-wrap:wrap}
+.desk-head h2,.desk-empty h2{font-size:21px;letter-spacing:-.03em}
+.desk-head h2 svg{color:var(--brand)}
+.desk-meta,.desk-empty ol{color:var(--color-text-muted)}
+.desk-meta{font-size:13px}
+.work-input>label{display:block;font-weight:550;margin:10px 0;font-size:15px}
+main .work-input>textarea{display:block;min-height:142px;resize:vertical;line-height:1.55;border:1px solid var(--color-border-bright);border-radius:10px;padding:14px;background:var(--color-bg);color:var(--color-text);font-size:14px}
+main .work-input:has(#growth-second)>textarea{min-height:100px}
+main:has(>.tool-nav) :is(.work-input,.server-editor) .growth-controls{margin:12px 0;padding:0;gap:14px;border:0;box-shadow:none;background:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+main:has(>.tool-nav) .growth-controls>.growth-control-field{padding:0;border:none;background:none;box-shadow:none;gap:6px;font-size:14px;justify-content:flex-end}
+.work-input .growth-control-field:first-child:nth-last-child(odd){grid-column:1/-1}
+main:has(>.tool-nav) .work-input .btn-convert{width:100%}
+.desk-answer{display:block;color:var(--brand);font-size:clamp(22px,2.25vw,32px);line-height:1.3;letter-spacing:-.035em;margin:12px 0}
+.desk-ready .panel{margin-top:14px}
+.desk-ready iframe{background:white}
+main .password-fields{gap:12px;max-height:none;line-height:1.5}
+@media(max-width:760px){
+ :root main:has(>.tool-nav){padding:10px 15px 40px}
+ :root main:has(>.tool-nav)>.hero{margin:0 0 16px}
+ :root main:has(>.tool-nav)>.hero p{font-size:14px}
+ main .tool-nav{gap:10px;margin-bottom:12px}
+ main .tool-nav :is(a,.save-tool,.help-trigger){font-size:13px;gap:4px;padding-inline:0;white-space:nowrap}
+ main .tool-nav .save-tool{padding:7px}
+ main:has(>.tool-nav)>.work-desk[aria-label]{display:block}
+ .work-output{border-radius:0 0 19px 19px;border:0;border-top:1px solid var(--color-border)}
+ .desk-head{margin-bottom:8px}
+ .desk-head h2,.desk-empty h2{font-size:18px}
+ main:has(>.tool-nav) .work-input>textarea,main:has(>.tool-nav) .panel textarea:not(.md-editor-textarea){font-size:16px}
+ main:has(>.tool-nav) :is(.panel textarea:not(.md-editor-textarea),.output-pre){min-height:135px;height:155px}
+ main:has(>.tool-nav) .converter>.panel:has(.output-pre.empty){display:none}
+ main:has(>.tool-nav) .converter>.panel:has(#tool-output:placeholder-shown){display:none}
+ main:has(>.tool-nav) .growth-controls{gap:10px;margin:10px 0;padding:12px}
+ main:has(>.tool-nav) .actions .btn-convert{order:-1}
+}
+.restore-input{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 12px;border-radius:10px;background:var(--wash);font-size:14px}
+.restore-input button{min-height:44px;background:none;border:0;color:var(--brand);cursor:pointer;font:inherit;font-weight:600}
+@media(max-width:760px) and (min-height:580px){
+ main:has(>.tool-nav) .work-input .run-action,
+ main:has(>.tool-nav) .server-editor:has(.growth-controls):not(:has(.tool-result)) .run-action:has(.btn-convert:enabled){
+   position:sticky;bottom:0;z-index:3;isolation:isolate;
+   background:var(--color-surface);padding:10px 0 max(12px,env(safe-area-inset-bottom));
+   box-shadow:0 -8px 10px -8px #15233a24;
+ }
+ main:has(>.tool-nav) .server-editor .actions.run-action{flex-wrap:nowrap}
+ main:has(>.tool-nav) .server-editor .run-action .btn-secondary{flex:0 0 auto;padding-inline:12px}
+ main:has(>.tool-nav) :is(.work-input,.server-editor) :is(input,textarea,select){scroll-margin-bottom:105px}
+}

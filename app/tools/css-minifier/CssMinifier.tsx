@@ -50,7 +50,7 @@ export default function CssMinifier() {
                 <button className="btn-ghost" onClick={() => setInput("")}>Clear</button>
               </div>
             </div>
-            <textarea value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} />
+            <textarea aria-label="CSS input" value={input} onChange={(e) => { setInput(e.target.value); setOutput(""); }} spellCheck={false} />
           </div>
           <div className={`panel${output ? " has-output" : ""}`}>
             <div className="panel-header">

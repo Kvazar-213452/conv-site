@@ -60,7 +60,7 @@ export default function BinaryToText() {
                 <button className="btn-ghost" onClick={() => setInput("")}>Clear</button>
               </div>
             </div>
-            <textarea value={input} onChange={(e) => { setInput(e.target.value); setError(""); }} spellCheck={false} />
+            <textarea aria-label="Binary or text" value={input} onChange={(e) => { setInput(e.target.value); setOutput(""); setError(""); }} spellCheck={false} />
           </div>
           <div className={`panel${output ? " has-output" : ""}`}>
             <div className="panel-header">

@@ -45,10 +45,11 @@ export default function ToolWorkbench({ slug }: { slug: string }) {
       {error && <p className="error-bar" role="alert">{error}</p>}
       <div className="actions">
         <button className="btn-convert" disabled={busy || (!input && !file)} onClick={run}>{busy ? 'Processing…' : reverse ? tool.reverse : tool.forward}</button>
-        <button className="btn-secondary" disabled={busy} onClick={() => { setInput(tool.example); clearFile(); setReverse(false); invalidate(); }}>Load example</button>
-        <button className="btn-secondary" disabled={busy} onClick={() => { setInput(''); clearFile(); invalidate(); }}>Clear</button>
-        <button className="btn-secondary" disabled={!output} onClick={async () => { try { await navigator.clipboard.writeText(output); setCopied(true); } catch { setError('Clipboard unavailable. Select and copy the result manually.'); } }}>{copied ? 'Copied' : 'Copy result'}</button>
-        <button className="btn-secondary" disabled={!output} onClick={() => { const url = URL.createObjectURL(new Blob([output], { type: 'text/plain;charset=utf-8' })); const a = document.createElement('a'); a.href = url; const ext = slug === 'json-to-ndjson' ? (reverse ? 'json' : 'ndjson') : slug === 'tsv-to-json' ? (reverse ? 'tsv' : 'json') : slug === 'json-flattener' ? 'json' : 'txt'; a.download = slug + '.' + ext; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }}>Download</button>
+        <button className="btn-secondary" disabled={busy} onClick={() => { setInput(tool.example); clearFile(); setReverse(false); setBase("16"); invalidate(); }}>Load example</button>
+        <button className="btn-secondary" disabled={busy} onClick={() => { setInput(''); clearFile(); invalidate(); document.getElementById("tool-input")?.focus(); }}>Clear</button>
+        {output&&<>
+        <button className="btn-secondary" onClick={async () => { try { await navigator.clipboard.writeText(output); setCopied(true); } catch { setError('Clipboard unavailable. Select and copy the result manually.'); } }}>{copied ? 'Copied' : 'Copy result'}</button>
+        <button className="btn-secondary" disabled={!output} onClick={() => { const url = URL.createObjectURL(new Blob([output], { type: 'text/plain;charset=utf-8' })); const a = document.createElement('a'); a.href = url; const ext = slug === 'json-to-ndjson' ? (reverse ? 'json' : 'ndjson') : slug === 'tsv-to-json' ? (reverse ? 'tsv' : 'json') : slug === 'json-flattener' ? 'json' : 'txt'; a.download = slug + '.' + ext; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }}>Download</button></>}
       </div>
       <p className="tool-help-note">Processed locally in your browser. Avoid sharing the result if it contains private data.</p>
     </section>

@@ -30,30 +30,30 @@ export default function MetaTagGenerator() {
               <div className="panel-title"><div className="dot json" />Fields</div>
             </div>
             <div className="mtg-form">
-              <label>Title</label>              <input value={input.title}         onChange={(e) => setField("title", e.target.value)} />
-              <label>Description</label>        <input value={input.description}   onChange={(e) => setField("description", e.target.value)} />
-              <label>Canonical URL</label>      <input value={input.url}           onChange={(e) => setField("url", e.target.value)} />
-              <label>Site name</label>          <input value={input.siteName}      onChange={(e) => setField("siteName", e.target.value)} />
-              <label>Author</label>             <input value={input.author}        onChange={(e) => setField("author", e.target.value)} />
-              <label>Keywords</label>           <input value={input.keywords}      onChange={(e) => setField("keywords", e.target.value)} />
-              <label>Image URL</label>          <input value={input.image}         onChange={(e) => setField("image", e.target.value)} />
-              <label>Twitter handle</label>     <input value={input.twitterHandle} onChange={(e) => setField("twitterHandle", e.target.value)} />
-              <label>Robots</label>
-              <select value={input.robots} onChange={(e) => setField("robots", e.target.value)}>
+              <label htmlFor="meta-title">Title</label>              <input id="meta-title" value={input.title}         onChange={(e) => setField("title", e.target.value)} />
+              <label htmlFor="meta-description">Description</label>        <input id="meta-description" value={input.description}   onChange={(e) => setField("description", e.target.value)} />
+              <label htmlFor="meta-url">Canonical URL</label>      <input id="meta-url" value={input.url}           onChange={(e) => setField("url", e.target.value)} />
+              <label htmlFor="meta-siteName">Site name</label>          <input id="meta-siteName" value={input.siteName}      onChange={(e) => setField("siteName", e.target.value)} />
+              <label htmlFor="meta-author">Author</label>             <input id="meta-author" value={input.author}        onChange={(e) => setField("author", e.target.value)} />
+              <label htmlFor="meta-keywords">Keywords</label>           <input id="meta-keywords" value={input.keywords}      onChange={(e) => setField("keywords", e.target.value)} />
+              <label htmlFor="meta-image">Image URL</label>          <input id="meta-image" value={input.image}         onChange={(e) => setField("image", e.target.value)} />
+              <label htmlFor="meta-twitterHandle">Twitter handle</label>     <input id="meta-twitterHandle" value={input.twitterHandle} onChange={(e) => setField("twitterHandle", e.target.value)} />
+              <label htmlFor="meta-robots">Robots</label>
+              <select id="meta-robots" value={input.robots} onChange={(e) => setField("robots", e.target.value)}>
                 <option value="index, follow">index, follow</option>
                 <option value="noindex, follow">noindex, follow</option>
                 <option value="index, nofollow">index, nofollow</option>
                 <option value="noindex, nofollow">noindex, nofollow</option>
               </select>
-              <label>OG type</label>
-              <select value={input.type} onChange={(e) => setField("type", e.target.value)}>
+              <label htmlFor="meta-type">OG type</label>
+              <select id="meta-type" value={input.type} onChange={(e) => setField("type", e.target.value)}>
                 <option value="website">website</option>
                 <option value="article">article</option>
                 <option value="profile">profile</option>
                 <option value="book">book</option>
               </select>
-              <label>Locale</label>
-              <select value={input.locale} onChange={(e) => setField("locale", e.target.value)}>
+              <label htmlFor="meta-locale">Locale</label>
+              <select id="meta-locale" value={input.locale} onChange={(e) => setField("locale", e.target.value)}>
                 <option value="en_US">en_US</option>
                 <option value="en_GB">en_GB</option>
                 <option value="uk_UA">uk_UA</option>

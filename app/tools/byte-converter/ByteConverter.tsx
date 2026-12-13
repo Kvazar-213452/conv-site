@@ -66,7 +66,7 @@ export default function ByteConverter() {
         <div style={{ border: "1px solid var(--color-border)", borderRadius: 12, background: "var(--color-surface)", padding: 20, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-end" }}>
           <div style={{ flex: "1 1 200px" }}>
             <label style={{ display: "block", fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-text-muted)", marginBottom: 6 }}>Value</label>
-            <input
+            <input aria-label="Amount"
               type="number"
               value={value}
               onChange={(e) => { setValue(e.target.value); setResult(null); }}
@@ -78,7 +78,7 @@ export default function ByteConverter() {
           </div>
           <div style={{ flex: "0 0 auto" }}>
             <label style={{ display: "block", fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-text-muted)", marginBottom: 6 }}>Unit</label>
-            <select
+            <select aria-label="Input unit"
               value={fromUnit}
               onChange={(e) => { setFromUnit(e.target.value as ByteUnit); setResult(null); }}
               style={{ padding: "10px 14px", fontSize: 14, fontFamily: "'Geist Mono', monospace", background: "var(--color-accent-soft)", border: "1px solid var(--color-border-bright)", borderRadius: 8, color: "var(--color-text)" }}

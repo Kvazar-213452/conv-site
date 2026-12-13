@@ -60,7 +60,7 @@ export default function JwtGenerator() {
                 <button className="btn-ghost" onClick={() => setPayload("")}>Clear</button>
               </div>
             </div>
-            <textarea value={payload} onChange={(e) => { setPayload(e.target.value); setError(""); }} spellCheck={false} />
+            <textarea aria-label="JWT payload (JSON)" value={payload} onChange={(e) => { setPayload(e.target.value); setError(""); }} spellCheck={false} />
           </div>
 
           <div className={`panel${output ? " has-output" : ""}`}>

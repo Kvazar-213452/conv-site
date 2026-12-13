@@ -54,7 +54,7 @@ export default function YamlToJson() {
                 <button className="btn-ghost" onClick={() => { setInput(""); setError(""); }}>Clear</button>
               </div>
             </div>
-            <textarea value={input} onChange={(e) => { setInput(e.target.value); setError(""); }} spellCheck={false} />
+            <textarea aria-label="YAML input" value={input} onChange={(e) => { setInput(e.target.value); setOutput(""); setError(""); }} spellCheck={false} />
           </div>
 
           <div className={`panel${output ? " has-output" : ""}`}>

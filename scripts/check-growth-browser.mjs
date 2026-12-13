@@ -145,14 +145,14 @@ assert len(json.loads(z.read('site.webmanifest'))['icons'])==2
     await waitFor(`document.querySelector('button') && Object.keys(document.querySelector('button')).some(k=>k.startsWith('__reactProps'))`);
     if(tool.server){
       if(tool.server.input==='files'){await evaluate(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='Load example').click()`);await waitFor(`document.querySelector('.server-file-list li') && !document.querySelector('.btn-convert').disabled`);}
-      assert.ok((await evaluate(`document.querySelector('.server-processing-note')?.textContent`)).includes('sent to this site'));checks++;
+      assert.ok((await evaluate(`document.querySelector('.upload-privacy')?.textContent`)).includes('sent to this site'));checks++;
     }else if(tool.kind==='image'){
       const {root}=await call('DOM.getDocument',{});const {nodeId}=await call('DOM.querySelector',{nodeId:root.nodeId,selector:'#source-image'});await call('DOM.setFileInputFiles',{nodeId,files:[fixturePath]});
       await waitFor(`!document.querySelector('.btn-convert').disabled`);
     }else if(tool.kind==='file') await evaluate(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent==='Load example').click()`);
     const requestCount=conversionRequests.length;
     await evaluate(`document.querySelector('.btn-convert').click()`);
-    await waitFor(tool.kind==='image'?`!!document.querySelector('.growth-status')`:`!!document.querySelector('#${tool.kind==='file'?'file-result':'growth-result'}')`);
+    await waitFor(tool.server?`!!document.querySelector('.tool-result .btn-convert')`:tool.kind==='image'?`!!document.querySelector('.growth-status')`:`!!document.querySelector('#${tool.kind==='file'?'file-result':'growth-result'}')`);
     const error=await evaluate(`document.querySelector('[role=alert]')?.textContent ?? ''`);assert.equal(error,'',tool.slug);
     const headingCount=await evaluate(`document.querySelectorAll('h1').length`);assert.equal(headingCount,1);
     if(['env-diff','shell-argument-escaper','sms-segment-calculator','css-media-query-generator','color-harmony-generator','openapi-operation-extractor','har-analyzer','cache-control-parser','email-header-parser','curl-command-builder','sql-placeholder-converter','json-key-case-converter','json-array-sorter','csv-to-json-lines','ascii-table-generator','fraction-calculator','prime-factorization','matrix-calculator','quadratic-equation-solver','binomial-probability-calculator','css-pattern-generator','css-border-generator','css-outline-generator','unix-timestamp-batch-converter','text-frequency-analyzer','age-calculator','discount-calculator','tip-calculator','loan-calculator','compound-interest-calculator','final-grade-calculator','gpa-calculator','recipe-scaler','stopwatch-timer'].includes(tool.slug)){assert.equal(conversionRequests.length,requestCount,tool.slug+': local processing must not call the conversion API');checks++;}

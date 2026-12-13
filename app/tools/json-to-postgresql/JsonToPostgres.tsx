@@ -162,7 +162,7 @@ export default function JsonToPostgres() {
               aria-label={inputLabel}
               placeholder={inputPlaceholder}
               value={input}
-              onChange={(e) => { setInput(e.target.value); setError(""); }}
+              onChange={(e) => { setInput(e.target.value); setOutput(""); setError(""); }}
               spellCheck={false} autoCorrect="off" autoCapitalize="off"
             />
           </div>

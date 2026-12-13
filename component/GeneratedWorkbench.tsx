@@ -15,7 +15,7 @@ const PhotoCollageWorkbench = dynamic(() => import('./PhotoCollageWorkbench'));
 
 export default function GeneratedWorkbench({ tool }: { tool: GrowthTool }) {
   const { slug } = tool;
-  if (slug === 'pdf-password-protector') return <PdfPasswordWorkbench tool={tool} />;
+  if (slug === 'pdf-password-protector' || slug === 'pdf-unlock') return <PdfPasswordWorkbench tool={tool} />;
   if (slug === 'image-upscaler') return <ImageWorkbench tool={tool} />;
   if (slug === 'photo-collage-maker') return <PhotoCollageWorkbench tool={tool} />;
   if (['color-palette-from-image', 'favicon-from-image', 'image-background-remover'].includes(slug)) {

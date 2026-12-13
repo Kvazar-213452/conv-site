@@ -124,7 +124,7 @@ export default function RemoveDuplicateLines() {
               aria-label="Text Input"
               placeholder={"line one\nline two\nline one\nduplicate\nduplicate"}
               value={input}
-              onChange={(e) => { setInput(e.target.value); setError(""); setOutput(""); setStats(null); }}
+              onChange={(e) => { setInput(e.target.value); setOutput(""); setError(""); setOutput(""); setStats(null); }}
               spellCheck={false}
               autoCorrect="off"
               autoCapitalize="off"

@@ -93,7 +93,7 @@ export default function SqlFormatter() {
               aria-label="SQL input"
               placeholder="Paste a SQL query…"
               value={input}
-              onChange={(e) => { setInput(e.target.value); setError(""); }}
+              onChange={(e) => { setInput(e.target.value); setOutput(""); setError(""); }}
               spellCheck={false} autoCorrect="off" autoCapitalize="off"
             />
           </div>

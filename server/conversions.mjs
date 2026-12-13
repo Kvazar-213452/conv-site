@@ -166,9 +166,12 @@ async function convertRequestedFile(slug,bytes,values) {
   if(slug==='ppt-to-pdf')return powerpointToPdf(bytes,values);
   if(slug==='pdf-to-excel'){
     const pdf=await openRenderedPdf(bytes,sharedHelpers());
-    const pageLimit=integer(values,'sheet',1,50);ensure(pdf.numPages<=pageLimit,'PDF has more pages than the selected page limit.');const extracted=[];
+    const extracted=[];
+    try {
+    const pageLimit=integer(values,'sheet',1,50);ensure(pdf.numPages<=pageLimit,'PDF has more pages than the selected page limit.');
     for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i),content=await page.getTextContent(),items=content.items.filter(item=>typeof item.str==='string'&&item.str.trim()).map(item=>({text:item.str.trim(),x:Number(item.transform?.[4]??0),y:Number(item.transform?.[5]??0),width:Number(item.width??0)})).sort((a,b)=>Math.abs(a.y-b.y)>3?b.y-a.y:a.x-b.x);const lines=[];for(const item of items){let line=lines.find(row=>Math.abs(row.y-item.y)<=3);if(!line){line={y:item.y,items:[]};lines.push(line);}line.items.push(item);}for(const line of lines){line.items.sort((a,b)=>a.x-b.x);const cells=[];let value='',right=-Infinity;for(const item of line.items){const gap=item.x-right;if(value&&gap>18){cells.push(value.trim());value=item.text;}else value+=(value&&gap>1?' ':'')+item.text;right=item.x+item.width;}if(value.trim())cells.push(value.trim());if(cells.length)extracted.push({page:i,cells});}page.cleanup();}
-    await pdf.destroy();ensure(extracted.length>0,'No selectable text found. Scanned pages need OCR before conversion.');const columns=Math.min(30,Math.max(...extracted.map(row=>row.cells.length))),workbook=new ExcelJS.Workbook(),sheet=workbook.addWorksheet('Extracted tables');sheet.addRow(['Page','Row',...Array.from({length:columns},(_,i)=>`Column ${i+1}`)]);let rowNumber=0,lastPage=0;for(const row of extracted){if(row.page!==lastPage){lastPage=row.page;rowNumber=0;}sheet.addRow([row.page,++rowNumber,...Array.from({length:columns},(_,i)=>row.cells[i]??'')]);}sheet.getRow(1).font={bold:true};sheet.views=[{state:'frozen',ySplit:1,xSplit:2}];sheet.columns=[{width:9},{width:9},...Array.from({length:columns},()=>({width:22}))];return binaryResult(await workbook.xlsx.writeBuffer(),'pdf-tables.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    } finally { await pdf.loadingTask.destroy(); }
+    ensure(extracted.length>0,'No selectable text found. Scanned pages need OCR before conversion.');const columns=Math.min(30,Math.max(...extracted.map(row=>row.cells.length))),workbook=new ExcelJS.Workbook(),sheet=workbook.addWorksheet('Extracted tables');sheet.addRow(['Page','Row',...Array.from({length:columns},(_,i)=>`Column ${i+1}`)]);let rowNumber=0,lastPage=0;for(const row of extracted){if(row.page!==lastPage){lastPage=row.page;rowNumber=0;}sheet.addRow([row.page,++rowNumber,...Array.from({length:columns},(_,i)=>row.cells[i]??'')]);}sheet.getRow(1).font={bold:true};sheet.views=[{state:'frozen',ySplit:1,xSplit:2}];sheet.columns=[{width:9},{width:9},...Array.from({length:columns},()=>({width:22}))];return binaryResult(await workbook.xlsx.writeBuffer(),'pdf-tables.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
   }
   if(slug==='jpg-to-pdf'){
     const meta=await sharp(bytes,{limitInputPixels:MAX_PIXELS}).metadata();ensure(['jpeg','png'].includes(meta.format),'Choose a JPG or PNG image.');const normalized=await sharp(bytes,{limitInputPixels:MAX_PIXELS}).rotate().png().toBuffer(),image=await PDFDocument.create(),embedded=await image.embedPng(normalized);ensure(embedded.width*embedded.height<=MAX_PIXELS,'Image is too large to place in a PDF.');const page=image.addPage([embedded.width,embedded.height]);page.drawImage(embedded,{x:0,y:0,width:embedded.width,height:embedded.height});return binaryResult(await image.save(),'image.pdf','application/pdf');
@@ -253,7 +256,7 @@ export async function convert(slug,files=[],text='',values={},second='',runtime)
   ensure(SERVER_SLUGS.includes(slug),'Unknown conversion.');ensure(typeof text==='string'&&typeof second==='string'&&text.length+second.length<=2*1024*1024,'Use at most 2 MiB of input text.');
   ensure(Array.isArray(files)&&files.length<=8&&files.reduce((n,f)=>n+f.bytes.length,0)<=MAX_FILE_BYTES,'Use at most eight files and 4 MiB combined input.');
   const textSlugs=['json-to-xlsx','csv-to-xlsx','html-table-to-xlsx','text-to-pdf','json5-to-json','json-to-toml','text-to-docx',...EXTENDED_TEXT_SLUGS,...PROTOCOL_TEXT_SLUGS,...FILE_TEXT_SLUGS,...MORE_FILE_TEXT_SLUGS];
-  ensure(textSlugs.includes(slug)?files.length===0:['pdf-merger',...EXTENDED_MULTI_SLUGS].includes(slug)?files.length>=2:files.length===1,'Choose the required input files.');
+  ensure(textSlugs.includes(slug)?files.length===0:['pdf-merger',...EXTENDED_MULTI_SLUGS,'batch-image-converter','batch-image-resizer','batch-image-compressor','tar-creator','tar-gz-compressor'].includes(slug)?files.length>=2:files.length===1,'Choose the required input files.');
   let result;
   if(['word-to-pdf','pdf-to-excel','jpg-to-pdf','png-to-svg','ppt-to-pdf'].includes(slug))result=await convertRequestedFile(slug,files[0].bytes,values);
   else if(POPULAR_SLUGS.includes(slug))result=await convertPopular(slug,files,text,values,sharedHelpers());
@@ -295,7 +298,12 @@ export async function example(slug,runtime) {
   if(PROTOCOL_SLUGS.includes(slug))return exampleProtocol(slug,sharedHelpers());
   if(EXTENDED_SLUGS.includes(slug))return exampleExtended(slug,{...sharedHelpers(),defaultPdf:()=>example('pdf-merger'),defaultWav:()=>example('stereo-to-mono-wav')});
   if(FILE_CONVERSION_SLUGS.includes(slug))return exampleFile(slug,sharedHelpers());
-  if(MORE_FILE_SLUGS.includes(slug))return exampleMore(slug,sharedHelpers());
+  if(MORE_FILE_SLUGS.includes(slug)){
+    if(slug.startsWith('docx-to-'))return example('word-to-pdf',runtime);
+    if(slug.startsWith('pdf-to-'))return example('pdf-merger',runtime);
+    if(slug==='pptx-to-text')return example('ppt-to-pdf',runtime);
+    return exampleMore(slug,sharedHelpers());
+  }
   if(slug==='word-to-pdf'){const doc=new Document({sections:[{children:[new Paragraph({children:[new TextRun('Example Word document')]}),new Paragraph({children:[new TextRun('This sample converts to a text PDF.')]} )]}]});return binaryResult(await Packer.toBuffer(doc),'example.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document');}
   if(slug==='ppt-to-pdf')return binaryResult(await examplePptx(),'example.pptx','application/vnd.openxmlformats-officedocument.presentationml.presentation');
   if(slug==='pdf-to-excel'){const doc=await PDFDocument.create();const page=doc.addPage([320,200]);page.drawText('Example PDF text',{x:24,y:150,size:20});return binaryResult(await doc.save(),'example.pdf','application/pdf');}

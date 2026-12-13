@@ -198,7 +198,7 @@ export default function SvgOptimizer() {
             <input type="checkbox" checked={opts.roundNumbers} onChange={(e) => setOpt("roundNumbers", e.target.checked)} />
             Round numbers to
             <input
-              type="number"
+              type="number" aria-label="Decimal precision"
               min={0}
               max={6}
               value={opts.decimals}

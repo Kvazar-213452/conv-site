@@ -151,7 +151,7 @@ export default function CaseConverter() {
               aria-label="Text Input"
               placeholder="Type or paste your text here…"
               value={input}
-              onChange={(e) => { setInput(e.target.value); setError(""); setOutput(""); setStats(null); }}
+              onChange={(e) => { setInput(e.target.value); setOutput(""); setError(""); setOutput(""); setStats(null); }}
               spellCheck={false}
               autoCorrect="off"
               autoCapitalize="off"
